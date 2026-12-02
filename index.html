@@ -1,665 +1,1349 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>מעקב משרות</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסע הקריירה שלי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF4F0; --bg2:#E3EEE7; --panel:#FFFFFF; --ink:#15302A; --muted:#5F716B; --line:#D7E3DC;
-  --accent:#1F6B52; --accent-2:#2E8B6A; --accent-soft:#DDEFE5; --warn:#C0392B; --warn-soft:#FBE7E4;
-  --amber:#B7801A; --amber-soft:#FBF0D6; --violet:#6B55B2; --violet-soft:#ECE7F8;
-  --hill1:#BFDCC9; --hill2:#8FC3A2; --hill3:#5FA47E;
-  --s-prep:#6F7D86; --s-lead:#2F78B7; --s-applied:#2F6FC2; --s-screen:#7A4FB5; --s-interviews:#8A4FB0; --s-advanced:#1F7A4F; --s-offer:#2E8B4A; --s-rejected:#C0392B; --s-withdrew:#A9781E;
-  --shadow:0 1px 2px rgba(21,48,42,.06),0 4px 14px rgba(21,48,42,.06);
-  --r:14px;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F7EFE4; --paper:#FCF8F2; --ink:#27312B; --muted:#6F7369; --line:#E7DBCB; --edge:#2B352F;
+  --sage:#D8DAC7; --sage2:#A9B596; --green:#4C6A4D; --green-d:#3B5340; --terra:#C86A49; --terra-d:#B45A3B; --terra-soft:#F1C6B0;
+  --blue:#8EA3BD; --blue-soft:#CAD6E4; --olive:#D4D7A8; --cream2:#F1E8DA;
+  --accent:#4C6A4D; --accent-soft:#DDE4D0; --lav:#E9E4F3; --yellow:#F3EBC6; --green-soft:#DDE6D3; --pink-soft:#F6D5CC; --warn:#B8432F;
+  --s-prep:#DCE5D3; --s-lead:#E6E1F1; --s-applied:#CFDCEA; --s-screen:#F6E2B8; --s-interviews:#D8DDF0; --s-advanced:#CFE3C6; --s-offer:#F2C5AE; --s-rejected:#F3C9C2; --s-withdrew:#E5E0D6;
+  --g-late:#F2C9BA; --g-now:#DDE6D3; --g-plan:#F3EBC6; --g-soon:#DCD9EF;
+  --shadow:0 1px 2px rgba(60,45,30,.05),0 6px 18px rgba(60,45,30,.05);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0F1715; --bg2:#14201C; --panel:#18241F; --ink:#E4EEE9; --muted:#97AAA2; --line:#2A3A34;
-    --accent:#5CC29A; --accent-2:#4FAF8A; --accent-soft:#1D3A30; --warn:#E8826F; --warn-soft:#3A2220;
-    --amber:#E0B456; --amber-soft:#3A3018; --violet:#A893E6; --violet-soft:#2A2440;
-    --hill1:#1E3A2F; --hill2:#255040; --hill3:#2F6650;
-    --s-prep:#9AA8B0; --s-lead:#6FA8E0; --s-applied:#6F9FE6; --s-screen:#AE8BE0; --s-interviews:#BC8BDA; --s-advanced:#5CC29A; --s-offer:#6CCB86; --s-rejected:#E8826F; --s-withdrew:#E0B456;
-    --shadow:0 1px 2px rgba(0,0,0,.3);
-  }
-}
-*,*::before,*::after{box-sizing:inherit}
+*,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-svg.i{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1,h2,h3,h4{font-family:"Rubik",Arial,sans-serif;margin:0}
+svg.i{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.notice{background:var(--yellow);border-inline-start:4px solid #B7801A;padding:10px 14px;margin:8px 16px;border-radius:8px;font-size:14px}
 
-/* top bar */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:6px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:8px;font-family:"Rubik",Arial,sans-serif;font-weight:700;font-size:19px;color:var(--accent)}
-.brand svg.i{width:24px;height:24px}
-.seg-tabs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--shadow)}
-.seg-tabs button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:9px 18px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:700}
-.seg-tabs button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
+/* shell */
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1560px;margin:0 auto;min-height:100vh;background:var(--bg)}
+.shell.noside{grid-template-columns:minmax(0,1fr)}
+.side{grid-column:1;grid-row:1}
+.main{grid-column:2;grid-row:1}
+.shell.noside .main{grid-column:1}
+.main{padding:34px 44px 64px;min-width:0;position:relative;overflow:hidden}
+.main>*{position:relative;z-index:1}
+.main::before{content:"";position:absolute;left:-150px;top:-190px;width:340px;height:340px;border-radius:50%;background:var(--blue);opacity:.7;z-index:0}
+.main::after{content:"";position:absolute;left:-70px;top:-70px;width:170px;height:170px;border-radius:50%;background:var(--terra-soft);z-index:0}
+.main.center{max-width:760px;margin:0 auto;width:100%}
+.main.center::before,.main.center::after{display:none}
+.side{display:flex;flex-direction:column;gap:6px;padding:26px 16px 20px;background:var(--sage);position:sticky;top:0;height:100vh;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Rubik",Arial,sans-serif;font-weight:800;font-size:19px;line-height:1.15}
+.brand small{display:block;font-family:"Assistant",Arial,sans-serif;font-weight:500;font-size:13.5px;color:var(--muted)}
+.brand .mark{width:34px;height:34px;flex:0 0 auto}
+.brandbar{display:flex;justify-content:center;margin:6px 0 18px}
+.sidehead{padding:2px 6px 16px;border-bottom:1px solid rgba(0,0,0,.1);margin-bottom:12px}
+.pswitch{display:flex;align-items:center;gap:10px;width:100%;border:0;background:rgba(255,255,255,.6);border-radius:14px;padding:9px 12px;text-align:right;margin-bottom:8px}
+.pswitch .pi{width:32px;height:32px;border-radius:10px;background:var(--sage);display:grid;place-items:center;flex:0 0 auto}
+.pswitch b{display:block;font-family:"Rubik",Arial,sans-serif;font-size:15px;line-height:1.2}
+.pswitch small{color:var(--muted);font-size:12.5px}
+.pswitch .tx{flex:1;min-width:0}
+.pswitch .tx *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;border:0;background:none;padding:11px 14px;border-radius:12px;font-weight:700;font-size:16.5px;text-align:right}
+.nav button:hover{background:rgba(255,255,255,.45)}
+.nav button[aria-current="page"]{background:var(--green);color:#fff}
+.nav .sp{border-top:1px solid rgba(0,0,0,.1);margin:8px 6px}
+.badge{margin-inline-start:auto;background:var(--terra);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12.5px;font-weight:700;padding:0 6px}
+.sideart{position:absolute;bottom:0;left:0;right:0;height:130px;pointer-events:none}
+.topbar{display:none}
 
-/* hero */
-.hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:26px 0 18px;min-height:130px;overflow:hidden}
-.hero h1{display:flex;align-items:center;gap:12px;font-family:"Rubik",Arial,sans-serif;font-weight:800;font-size:clamp(28px,4.5vw,40px);margin:0;line-height:1.1}
-.hero h1 svg.i{width:34px;height:34px;color:var(--ink)}
-.hero .sub{margin:6px 0 0;color:var(--muted);font-size:17px}
-.hero .art{position:absolute;inset-inline-start:44%;bottom:0;width:340px;height:120px;pointer-events:none;opacity:.95}
-.hero > *:not(.art){position:relative;z-index:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,var(--accent-2),var(--accent));color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(31,107,82,.25)}
-.btn:hover{filter:brightness(1.06)}
-.btn[disabled]{opacity:.65;cursor:wait}
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;color:var(--ink);font-weight:600}
-.btn-ghost:hover{border-color:var(--accent)}
-.btn-outline{border-color:var(--accent);color:var(--accent)}
-
-.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
-.notice{background:var(--amber-soft);border-inline-start:4px solid var(--amber);padding:10px 14px;margin:0 0 14px;border-radius:8px;font-size:14px}
-.notice[hidden]{display:none}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr);gap:14px;margin-bottom:14px}
-.stat{padding:16px 18px;text-align:center}
-.stat .h{display:flex;align-items:center;justify-content:center;gap:8px;font-family:"Rubik",Arial,sans-serif;font-weight:700;font-size:17px}
-.stat .h svg.i{color:var(--accent)}
-.stat .n{font-family:"Rubik",Arial,sans-serif;font-weight:800;font-size:36px;color:var(--accent);line-height:1.15;margin-top:6px}
-.stat .s{color:var(--muted);font-size:13.5px}
-.funnel{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
-.funnel .ttl{font-weight:700;font-size:14px;margin-bottom:6px}
-.funnel .rows{font-size:14px;display:grid;gap:2px}
-.funnel .rows div{display:flex;justify-content:space-between;gap:8px}
-.funnel .bars{display:grid;gap:4px;justify-items:center}
-.funnel .bars span{display:block;height:15px;border-radius:4px}
-
-/* stage pills */
-.pills{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:8px;margin-bottom:14px}
-.pill{border:0;border-radius:10px;padding:10px 6px;cursor:pointer;background:color-mix(in srgb,var(--c) 13%,var(--panel));color:var(--c);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;border:2px solid transparent}
-.pill .top{display:flex;align-items:center;gap:6px;font-family:"Rubik",Arial,sans-serif;font-size:20px}
-.pill .t{font-size:13.5px;color:var(--ink);opacity:.85;white-space:nowrap}
-.pill[data-zero="1"]{opacity:.5}
-.pill[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 24%,var(--panel))}
-
-.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--muted)}
-.search input{border:0;background:none;padding:11px 0;width:100%;color:var(--ink);font:inherit}
-.search input:focus{outline:none}
-.toolbar label{display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--muted);font-size:15px}
-.toolbar .lbl{color:var(--muted);font-size:14px}
-
-/* list */
-.thead,.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) 150px 120px 130px 28px;gap:12px;align-items:center}
-.thead{padding:12px 18px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
-.job{border-bottom:1px solid var(--line)}
-.job:last-child{border-bottom:0}
-.job.closed .row{opacity:.7}
-.job.isopen{background:color-mix(in srgb,var(--accent) 5%,var(--panel));box-shadow:inset 3px 0 0 var(--accent)}
-.row{width:100%;padding:11px 18px;background:none;border:0;text-align:right;cursor:pointer}
-.row:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)}
-.co{display:flex;align-items:center;gap:10px;min-width:0}
-.av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:"Rubik",Arial,sans-serif;font-weight:700;font-size:14px;color:#fff;flex:0 0 auto}
-.co b{font-family:"Rubik",Arial,sans-serif;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ro{color:var(--ink);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ro small{display:none}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}
-.chip svg.i{width:15px;height:15px}
-.cvchip{--c:var(--muted)}
-.cvchip.passed{--c:var(--accent)}
-.cvchip.failed{--c:var(--warn)}
-.when{font-size:14px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.warnchip{--c:var(--amber)}
-.caret{color:var(--muted);transition:transform .15s;justify-self:end}
-.row[aria-expanded="true"] .caret{transform:rotate(180deg)}
-.empty{text-align:center;color:var(--muted);padding:40px 10px}
-
-/* detail */
-.detail{padding:6px 18px 18px}
-.detail[hidden]{display:none}
-.dgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.box h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-family:"Rubik",Arial,sans-serif;font-weight:600}
-.box h4 svg.i{width:18px;height:18px;color:var(--accent)}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
-.f{display:flex;flex-direction:column;gap:4px;min-width:0}
-.f.w2{grid-column:1/-1}
-.f>span{font-size:13px;color:var(--muted);font-weight:700}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%;min-width:0}
-textarea{resize:vertical;min-height:80px;line-height:1.5}
-input[type="url"]{direction:ltr;text-align:left}
-select.cv-passed{background:var(--accent-soft)}
-.linkline{display:flex;gap:6px}
-.linkline a{flex:0 0 auto;display:flex;align-items:center;padding:0 10px;border:1px solid var(--line);border-radius:9px;color:var(--accent)}
-.tl{position:relative;display:flex;flex-direction:column;gap:12px;padding-inline-start:4px}
-.step{display:grid;grid-template-columns:22px minmax(0,1fr) 26px;gap:8px;align-items:start;position:relative}
-.step .dot{width:18px;height:18px;border-radius:50%;background:var(--accent);margin-top:8px;display:grid;place-items:center;color:#fff;position:relative;z-index:1}
-.step .dot svg.i{width:12px;height:12px;stroke-width:3}
-.step:not(:last-child)::after{content:"";position:absolute;inset-inline-start:8px;top:28px;bottom:-14px;width:2px;background:var(--accent-soft)}
-.step .body{display:grid;gap:4px}
-.step input[type=date]{width:auto;font-size:13px;padding:4px 8px}
-.step textarea{min-height:38px;font-size:14px}
-.x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:6px 4px}
-.x:hover{color:var(--warn)}
-.dfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
-.saved{font-size:13px;color:var(--muted)}
-.del{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--warn);cursor:pointer;font-weight:700;padding:6px 0}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--terra);color:#fff;border:0;border-radius:14px;padding:12px 22px;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.07)}
+.btn.dark{background:var(--green)}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1.5px solid var(--edge);border-radius:12px;padding:9px 16px;font-weight:700}
+.btn2:hover{background:rgba(255,255,255,.7)}
+.btn2.green{border-color:var(--green);color:var(--green)}
+.btn2.red{border-color:var(--warn);color:var(--warn)}
+.btn.wide,.btn2.wide{width:100%}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:inline-grid;place-items:center;padding:0}
+.iconbtn:hover{background:#fff}
+.iconbtn.red{color:var(--warn)}
+.link{background:none;border:0;color:var(--green);text-decoration:underline;font-weight:600;padding:4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:var(--shadow)}
+.card.soft{box-shadow:none}
+.card.blue{background:#D3DCE7;border-color:transparent}
+.card.sand{background:#F4E6D8;border-color:transparent}
+.card.sage{background:#DEE1CD;border-color:transparent}
+.card h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .meta{color:var(--muted);font-size:14px}
+input,select,textarea{background:#FFFDF9;border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(76,106,77,.15)}
+textarea{resize:vertical;min-height:100px;line-height:1.5}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;padding:0;accent-color:var(--green)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:700;color:var(--muted);min-width:0}
+label.f input,label.f select{font-weight:400;color:var(--ink)}
+input[type=url]{direction:ltr;text-align:left}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--c,var(--line));white-space:nowrap}
+.pill.passed{--c:#CFE0C4}.pill.failed{--c:#F3C9C2}.pill.pending{--c:#E8E3D8}.pill.na{--c:#EAE5DA}
+.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:"Rubik",Arial,sans-serif;font-weight:800;font-size:19px;background:var(--c);flex:0 0 auto;color:#2B352F}
+.av.big{width:64px;height:64px;border-radius:16px;font-size:28px}
+.art{display:block;object-fit:contain}
+.art-hero{width:170px;height:120px}
+.art-mid{width:200px;height:150px;margin:0 auto}
+.art-small{width:120px;height:90px}
+.phead{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px;min-height:90px}
+.phead .grow{flex:1;min-width:0}
+.phead h1{font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.12;display:flex;align-items:center;gap:12px}
+.phead h1 .hi{width:46px;height:46px;border-radius:12px;background:var(--terra);color:#fff;display:inline-grid;place-items:center;transform:rotate(6deg)}
+.phead .sub{color:var(--muted);margin:8px 0 0;font-size:17px}
+.phead .acts2{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.chipbtn{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:600}
 
-/* welcome + today */
-.welcome{max-width:640px;margin:36px auto;padding:34px 28px;text-align:center}
-.welcome h1{font-family:"Rubik",Arial,sans-serif;font-size:clamp(25px,5vw,34px);line-height:1.2;margin:0 0 10px}
-.welcome p{color:var(--muted);margin:0 0 18px}
-.welcome ol{display:inline-block;text-align:right;margin:0 0 22px;padding-inline-start:20px}
-.welcome .acts,.tacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.welcome .fine{font-size:13.5px;margin:18px 0 0}
-.tabs{display:flex;gap:8px;margin-top:14px}
-.tabs button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
-.group{margin-bottom:20px}
-.group h2{font-family:"Rubik",Arial,sans-serif;font-size:18px;margin:0 0 8px}
-.task{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-bottom:8px;border-inline-start:4px solid var(--c)}
-.task b{display:block;font-size:17px}
-.task .meta{display:block}
-.task .tacts button{padding:7px 12px;font-size:14px}
-.nextbox{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;background:var(--accent-soft);border-radius:10px;padding:10px}
-@media (max-width:720px){.nextbox{grid-template-columns:1fr}.tabs button{flex:1}}
+/* dashboard */
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{position:relative;border-radius:20px;background:var(--c);padding:16px 18px;min-height:128px}
+.kpi b{display:block;font-family:"Rubik",Arial,sans-serif;font-size:46px;font-weight:800;line-height:1}
+.kpi span{display:block;font-weight:600;font-size:16px;margin-top:6px;line-height:1.25;max-width:calc(100% - 46px)}
+.kpi svg{position:absolute;left:16px;bottom:14px;width:32px;height:32px;opacity:.7}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+.hcol{display:grid;gap:16px;min-width:0}
+.qpill{display:inline-flex;align-items:center;gap:10px;background:var(--olive);border-radius:14px;padding:10px 18px;font-weight:600;font-size:17px;border:0;text-align:right;max-width:100%}
+.qpill small{font-weight:500;color:var(--muted);font-size:13px}
+.qrow{margin-top:4px}
+.trow2{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.trow2:first-of-type{border-top:0}
+.trow2 .tt{flex:1;min-width:0;font-weight:600}
+.trow2 .tt small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.trow2.done .tt{text-decoration:line-through;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;padding:2px 12px;border-radius:10px;font-size:13.5px;font-weight:700;background:var(--c,var(--cream2));white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.chip.late{--c:#F3C9BE;color:#8A2F1F}.chip.now{--c:#F2C5AE}.chip.soon{--c:#CAD6E4}.chip.none{--c:#E4E0D3}.chip.job{--c:#D3DCE7;font-weight:600}.chip.planc{--c:#E1DAEE}
+.ck{width:24px;height:24px;border-radius:7px;border:2px solid #7C8A7A;background:#fff;display:inline-grid;place-items:center;padding:0;flex:0 0 auto;color:#fff}
+.ck.on{background:var(--green);border-color:var(--green)}
+.ck svg{width:15px;height:15px;stroke-width:3}
+.feed{display:grid}
+.fi{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fi:first-child{border-top:0}
+.fi .ficon{width:26px;height:26px;color:#4F5A52;flex:0 0 auto}
+.fi .ft{flex:1;min-width:0;font-size:15px;font-weight:600}
+.fi .fd{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.donutwrap{display:flex;align-items:center;gap:18px}
+.donut{width:150px;height:150px;flex:0 0 auto}
+.donut text{font-family:"Rubik",Arial,sans-serif;text-anchor:middle}
+.legend2{display:grid;gap:7px;flex:1;font-size:15px}
+.legend2 div{display:flex;align-items:center;gap:8px}
+.legend2 i{width:18px;height:18px;border-radius:5px;display:inline-block}
+.legend2 em{margin-inline-start:auto;font-style:normal;color:var(--muted)}
 
-.cvfile{margin-top:14px}
-.cvfile .name{display:block;margin-bottom:8px;overflow-wrap:anywhere}
-.cvfile .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.cvfile label.btn-ghost{position:relative;overflow:hidden}
-.cvfile label input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.cvfile label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
-.cvfile .msg{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);min-height:1.2em}
+/* jobs */
+.filters{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:8px;background:#FFFDF9;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{border:0;padding:10px 0;background:transparent;box-shadow:none}
+.filters select{width:auto;min-width:150px;padding-inline-end:10px}
+.vt{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#FFFDF9}
+.vt button{border:0;background:none;padding:9px 11px;display:grid;place-items:center}
+.vt button[aria-pressed="true"]{background:var(--sage)}
+.thead,.jrow{display:grid;grid-template-columns:28px minmax(0,2.1fr) minmax(0,1.1fr) minmax(0,.95fr) minmax(0,.9fr) minmax(0,.9fr) 36px;gap:12px;align-items:center}
+.thead{padding:11px 16px;background:var(--cream2);border-radius:14px;font-weight:700;font-size:14.5px;color:#3A453F}
+.thead button{border:0;background:none;display:inline-flex;gap:4px;align-items:center;font-weight:700;padding:0;text-align:right}
+.thead button svg{width:15px;height:15px;opacity:.5}
+.jwrap{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-top:8px;position:relative;box-shadow:var(--shadow)}
+.jwrap.closed .jrow{opacity:.72}
+.jwrap.isopen{background:#F6EEE2}
+.jrow{width:100%;background:none;border:0;padding:12px 16px;text-align:right;border-radius:16px}
+.jrow:hover{background:rgba(255,255,255,.6)}
+.jrow .caret svg{transition:transform .15s}
+.jrow[aria-expanded="true"] .caret svg{transform:rotate(90deg)}
+.jx{padding:4px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.jx .box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.jx h4{font-size:15px;margin-bottom:8px}
+.jx .fgrid{gap:8px 10px}
+.jx .task{margin-bottom:4px}
+.jx .task span.tx{flex:1;min-width:0}
+.jco{display:flex;align-items:center;gap:12px;min-width:0}
+.jco .nm{min-width:0}
+.jco b{display:block;font-family:"Rubik",Arial,sans-serif;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jco small{display:block;color:#4F5A52;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcnt{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#7A3F2A}
+.tcnt svg{width:20px;height:20px}
+.tcnt.zero{color:var(--muted)}
+.rmenu{position:absolute;inset-inline-end:14px;top:46px;z-index:6;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:2px;min-width:170px;box-shadow:0 8px 24px rgba(60,45,30,.18)}
+.rmenu button{border:0;background:none;text-align:right;padding:8px 10px;border-radius:8px;font-weight:600;display:flex;gap:8px;align-items:center}
+.rmenu button:hover{background:var(--cream2)}
+.menuhost{position:relative}
+.dots{border:0;background:none;padding:6px;border-radius:8px}
+.dots:hover{background:rgba(0,0,0,.05)}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px}
+.jcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:right;display:grid;gap:10px;box-shadow:var(--shadow)}
+.jcard:hover{background:#fff}
+.savestat{position:fixed;bottom:16px;left:50%;margin-left:-45px;z-index:40;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(6px);min-width:90px;justify-content:center;transition:opacity .2s,transform .2s;pointer-events:none}
+.savestat.on{opacity:1;transform:none}
+.savestat.ok{color:var(--green)}
+.warnchip{display:inline-flex;align-items:center;gap:4px;color:#9A6200;font-size:14px;font-weight:700}
 
-@media (max-width:980px){
-  .stats{grid-template-columns:1fr 1fr}
-  .funnel{grid-column:1/-1}
-  .pills{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .dgrid{grid-template-columns:1fr 1fr}
-  .dgrid .box:first-child{grid-column:1/-1}
-  .scorecard,.twocol{grid-template-columns:1fr}
-  .scoreside{border:0;padding:0}
+/* today */
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.tbar{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.tbar select{width:auto;min-width:150px}
+.grp{margin-bottom:16px}
+.ghead{display:flex;align-items:center;gap:10px;width:100%;background:var(--c);border:0;border-radius:16px 16px 0 0;padding:11px 16px;font-family:"Rubik",Arial,sans-serif;font-weight:700;font-size:17px;text-align:right}
+.ghead.shut{border-radius:16px}
+.ghead svg:last-child{margin-inline-start:auto;transition:transform .15s}
+.ghead[aria-expanded="false"] svg:last-child{transform:rotate(180deg)}
+.gbody{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:2px 16px 6px}
+.gicon{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--gc,var(--terra))}
+.gicon svg{width:16px;height:16px;stroke-width:2.6}
+.sidecard{border-radius:20px;padding:18px 20px;background:var(--c)}
+.sidecard h3{font-size:19px;margin-bottom:10px}
+.bignum{font-family:"Rubik",Arial,sans-serif;font-size:56px;font-weight:800;line-height:1}
+.lg{display:grid;gap:6px;margin-top:10px;font-size:15px}
+.lg div{display:flex;align-items:center;gap:8px}
+.lg i{width:20px;height:20px;border-radius:5px}
+.lg em{margin-inline-start:auto;font-style:normal;font-weight:700}
+.ring{width:108px;height:108px}
+.ring text{font-family:"Rubik",Arial,sans-serif;font-weight:800;text-anchor:middle}
+
+/* welcome / auth */
+.hero{max-width:680px;margin:20px auto;text-align:center;padding:28px 24px}
+.hero h1{font-size:clamp(26px,5vw,34px);line-height:1.2;font-weight:800;margin:6px 0 8px}
+.hero p{margin:0 0 18px;color:var(--muted)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.step3{border-radius:16px;padding:14px 8px;font-weight:700;font-size:14.5px;background:var(--c)}
+.step3 svg{width:28px;height:28px;display:block;margin:0 auto 6px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.fine{font-size:13.5px;color:var(--muted);display:flex;gap:6px;justify-content:center;align-items:center;margin:10px 0 0}
+.plist{display:grid;gap:10px;margin:14px 0;text-align:right}
+.pcard{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:12px 14px;width:100%;text-align:right;position:relative}
+.pcard[aria-checked="true"]{background:var(--g-now);border-color:var(--green)}
+.pcard .pi{width:42px;height:42px;border-radius:12px;background:var(--sage);display:grid;place-items:center;flex:0 0 auto}
+.pcard .ptxt{flex:1;min-width:0}
+.pcard b{display:block;font-family:"Rubik",Arial,sans-serif}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--green);display:grid;place-items:center;background:#fff;flex:0 0 auto}
+.pcard[aria-checked="true"] .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--green)}
+.menu{position:absolute;inset-inline-start:46px;top:48px;z-index:5;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:2px;min-width:170px;box-shadow:0 8px 24px rgba(60,45,30,.18)}
+.menu button{border:0;background:none;text-align:right;padding:8px 10px;border-radius:8px;font-weight:600}
+.menu button:hover{background:var(--cream2)}
+.iconrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
+.iconrow button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.iconrow button[aria-pressed="true"]{background:var(--sage);border-color:var(--green)}
+.formcard{max-width:460px;margin:10px auto;text-align:right}
+.formcard h1{text-align:center;font-size:30px;font-weight:800;margin-bottom:6px}
+.formcard>p{text-align:center;color:var(--muted);margin:0 0 14px}
+.formcard label.f{margin-bottom:12px}
+.pin{display:flex;gap:10px;justify-content:center;margin:14px 0;direction:ltr}
+.pin input{width:54px;height:58px;text-align:center;font-size:26px;font-weight:700;border-radius:12px}
+.err{color:var(--warn);font-weight:700;text-align:center;min-height:1.4em}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.sw{position:relative;width:46px;height:26px;flex:0 0 auto}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:#CFCBC0;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+i{background:var(--green)}
+.sw input:checked+i::after{transform:translateX(-20px)}
+.sw input:focus-visible+i{outline:2px solid var(--green);outline-offset:2px}
+
+/* job detail */
+.crumbs{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;margin-bottom:14px}
+.crumbs button{border:0;background:none;padding:0;color:var(--ink);font-weight:600}
+.jhead{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.jhead .grow{flex:1;min-width:260px}
+.jhead h1{font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.15}
+.jhead h1 .sepbar{color:#B9B2A3;font-weight:400;margin:0 8px}
+.jhead h1 #jrole{font-weight:700}
+.jmeta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.jmeta .m{display:inline-flex;gap:6px;align-items:center;color:#4F5A52}
+.stagesel{width:auto;border-radius:999px;font-weight:700;background:var(--c);border:0;padding:6px 16px}
+.jtools{display:flex;gap:8px;order:3}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--green);margin-bottom:18px;overflow-x:auto}
+.tabs button{display:inline-flex;gap:8px;align-items:center;border:0;background:#EAE0D0;padding:11px 20px;font-weight:700;color:#3A453F;white-space:nowrap;border-radius:14px 14px 0 0}
+.tabs button[aria-selected="true"]{background:var(--green);color:#fff}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.col{display:grid;gap:16px;min-width:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.fgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fgrid .w2{grid-column:1/-1}
+.card.hd{padding:0;overflow:hidden}
+.card.hd>.chead{display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--hc,#F1D9CB);font-family:"Rubik",Arial,sans-serif;font-weight:700;font-size:19px}
+.card.hd>.chead .grow{flex:1}
+.card.hd>.cbody{padding:16px 20px}
+.task{display:grid;grid-template-columns:24px minmax(0,1fr) 28px;align-items:center;gap:4px 8px;margin-bottom:10px}
+.jx .task{display:flex;gap:8px;margin-bottom:4px}
+.task input[type=text]{flex:1;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:6px 2px;box-shadow:none}
+.task input[type=date]{width:150px;grid-column:2;padding:5px 8px;font-size:14px}
+.task.done input[type=text]{text-decoration:line-through;color:var(--muted)}
+.x{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:4px 6px}
+.x:hover{color:var(--warn)}
+.tl{display:grid;gap:12px}
+.tstep{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;gap:10px;align-items:start;position:relative}
+.tstep .dot{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin-top:8px;z-index:1}
+.tstep .dot.future{background:#fff;border:2px solid #8C9A8A}
+.tstep .dot svg{width:12px;height:12px;stroke-width:3}
+.tstep:not(:last-child)::after{content:"";position:absolute;inset-inline-start:9px;top:28px;bottom:-14px;width:2px;background:#B9C4B3}
+.tstep .sbody{display:grid;gap:4px}
+.tstep input[type=date]{width:auto;font-size:13.5px;padding:4px 8px}
+.tl2{display:grid;gap:0}
+.tl2 .s{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;position:relative}
+.tl2 .s .dot{width:18px;height:18px;border-radius:50%;background:var(--green);z-index:1}
+.tl2 .s .dot.future{background:#fff;border:2px solid #8C9A8A}
+.tl2 .s:not(:last-child)::after{content:"";position:absolute;inset-inline-start:8px;top:26px;bottom:-8px;width:2px;background:#B9C4B3}
+.tl2 .s b{font-weight:700}.tl2 .s.future b{font-weight:500;color:var(--muted)}
+.tl2 .s span.d{color:var(--muted);font-size:14px;white-space:nowrap}
+.cvfile .name{display:block;margin-bottom:8px;overflow-wrap:anywhere;font-weight:700}
+.cvfile .acts{justify-content:flex-start}
+.fileup{position:relative;overflow:hidden}
+.fileup input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.msg{display:block;margin-top:8px;font-size:13.5px;color:var(--muted);min-height:1.2em}
+
+/* calendar */
+.calwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.calbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.calbar b{font-family:"Rubik",Arial,sans-serif;font-size:22px;min-width:150px;text-align:center}
+.calbar .navs{display:flex;gap:6px;align-items:center}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.calgrid .h{background:var(--cream2);text-align:center;font-weight:700;padding:10px 0}
+.cell{background:var(--paper);min-height:112px;padding:6px 6px 8px;display:flex;flex-direction:column;gap:4px;text-align:right;border:0;position:relative}
+.cell:hover{background:#fff}
+.cell .n{align-self:flex-start;font-weight:600;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.cell.out .n{color:#B5AE9F}
+.cell.today{background:#F6DACB}
+.cell.today .n{background:var(--terra);color:#fff}
+.cell.sel{box-shadow:inset 0 0 0 2px var(--green)}
+.cell .chips{display:grid;gap:3px}
+.ce{display:block;border-radius:8px;padding:3px 7px;font-size:12.5px;line-height:1.25;background:var(--cc,#DCD9EF);overflow:hidden;text-align:right}
+.ce b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ce small{display:block;color:#4F5A52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ce.k-task{--cc:#D3E2C8}.ce.k-late{--cc:#F3C9BE}.ce.k-applied{--cc:#F3D9C3}.ce.k-done{--cc:#DDE6D2}
+.more{font-size:12px;color:var(--muted);font-weight:700;padding:0 4px}
+.cell .dd{display:none;gap:3px;height:7px}
+.cell .dd i{width:7px;height:7px;border-radius:50%;display:block;background:var(--blue)}
+.dpanel{display:grid;gap:14px}
+.dpanel .head{background:var(--sage);border-radius:16px 16px 0 0;padding:12px 16px;font-family:"Rubik",Arial,sans-serif;font-weight:700;font-size:18px;display:flex;gap:8px;align-items:center}
+.dpanel .head i{width:9px;height:9px;border-radius:50%;background:var(--terra);display:inline-block}
+.dpanel .list{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:4px 14px 10px}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mini .mh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--cream2);font-family:"Rubik",Arial,sans-serif;font-weight:700}
+.mini .mg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;padding:8px;gap:2px 0}
+.mini .mg span{font-weight:700;color:var(--muted);font-size:13px}
+.mini .mg button{border:0;background:none;height:30px;border-radius:50%;font-weight:600;width:30px;margin:0 auto}
+.mini .mg button.today{background:var(--terra);color:#fff}
+.mini .mg button.sel{box-shadow:inset 0 0 0 2px var(--green)}
+.mini .mg button:hover{background:var(--cream2)}
+.timechip{background:var(--sage);border-radius:8px;padding:2px 9px;font-weight:700;font-size:13.5px}
+
+/* settings */
+.sgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+.sgrid .col{gap:18px}
+.prefrow{display:flex;align-items:center;gap:14px;background:#FFFDF9;border-radius:14px;padding:14px 16px}
+.prefrow .tx{flex:1;min-width:0}
+.prefrow b{display:block;font-size:16px}
+.prefrow small{color:var(--muted)}
+.sflex{display:flex;gap:18px;align-items:center}
+.sflex>.art{flex:0 0 auto}
+.sflex>.grow{flex:1;display:grid;gap:10px;min-width:0}
+.bigbtn{display:flex;align-items:center;gap:12px;width:100%;border-radius:14px;padding:12px 18px;text-align:right;border:1.5px solid var(--edge);background:transparent}
+.bigbtn.fill{background:var(--green);border-color:var(--green);color:#fff}
+.bigbtn b{display:block;font-family:"Rubik",Arial,sans-serif;font-size:17px}
+.bigbtn small{opacity:.85}
+.bigbtn .tx{flex:1}
+.infobox{display:flex;gap:12px;align-items:center;background:#F1E4D4;border-radius:14px;padding:12px 16px;font-size:14.5px}
+.statline{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(0,0,0,.1)}
+.statline:first-of-type{border-top:0}
+.statline b{margin-inline-start:auto;font-family:"Rubik",Arial,sans-serif;font-size:26px}
+.pfbox{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.pfbox .pi{width:72px;height:72px;border-radius:18px;background:var(--sage);display:grid;place-items:center}
+.pfbox .pi svg{width:36px;height:36px}
+.pfbox b{font-family:"Rubik",Arial,sans-serif;font-size:24px}
+.lnkrow{display:flex;gap:10px;align-items:center;padding:10px 0;background:none;border:0;font-weight:600;width:100%;text-align:right;border-top:1px solid var(--line)}
+.warncard{background:var(--yellow);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(40,30,20,.38);z-index:20;display:grid;place-items:center;padding:16px}
+.modal{background:var(--paper);border-radius:22px;padding:22px;width:min(460px,100%);max-height:92vh;overflow:auto;box-shadow:0 18px 50px rgba(40,30,20,.3)}
+.modal h2{font-size:22px;margin-bottom:14px}
+.modal .fgrid{margin-bottom:14px}
+.modal .acts{justify-content:flex-start}
+
+@media (max-width:1100px){
+  .main{padding:28px 26px 56px}
+  .hgrid,.tgrid,.calwrap,.sgrid,.dgrid{grid-template-columns:1fr}
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:720px){
-  .wrap{padding:0 12px 40px}
-  .topbar{justify-content:center}
-  .seg-tabs{width:100%}.seg-tabs button{flex:1;justify-content:center;padding:9px 8px}
-  .hero{flex-direction:column;align-items:stretch;min-height:0;padding-top:16px}
-  .hero .art{inset-inline-start:auto;inset-inline-end:-40px;width:230px;height:90px;top:0;bottom:auto;opacity:.6}
-  .stats .stat:nth-child(3),.funnel{display:none}
-  .pills{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-  .pill .t{font-size:12px;white-space:normal;text-align:center;line-height:1.15}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .main{padding:16px 14px 48px}
+  .main::before{left:-190px;top:-230px;width:300px;height:300px}.main::after{left:-90px;top:-90px;width:130px;height:130px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--sage);position:sticky;top:0;z-index:10}
+  .topbar .brand{font-size:17px}.topbar .brand small{display:none}
+  .topbar button{border:0;background:none;padding:6px}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .main{grid-column:1}
+  .side{position:fixed;right:0;left:auto;top:0;bottom:0;width:270px;height:auto;z-index:30;transform:translateX(105%);transition:transform .2s;grid-column:auto}
+  .side.open{transform:none}
+  .side .sidehead{display:none}
+  .phead{flex-wrap:wrap;min-height:0}
+  .phead .art-hero{display:none}
+  .phead .btn{width:100%}
+  .phead .grow{flex:1 1 100%}
+  .phead .acts2{width:100%}
+  .trow2{flex-wrap:wrap}.trow2 .tt{flex:1 1 calc(100% - 44px)}
+  .tbar select{flex:1 1 100%}.tbar .btn{width:100%}
   .thead{display:none}
-  .listwrap{background:none;border:0;box-shadow:none}
-  .job{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;box-shadow:var(--shadow)}
-  .row{grid-template-columns:minmax(0,1fr) auto 24px;grid-template-areas:"co when caret" "ro chip caret";row-gap:6px;padding:12px 14px}
-  .row .co{grid-area:co}.row .ro{grid-area:ro}.row .stagecol{grid-area:chip;justify-self:end}.row .when{grid-area:when;align-items:flex-end}.row .caret{grid-area:caret;align-self:center}
-  .row .cvcol{display:none}
-  .ro small{display:inline;color:var(--muted)}
-  .dgrid,.fgrid,.cgrid,.ph,.sg{grid-template-columns:1fr}
-  .detail{padding:4px 12px 14px}
-  .ph .card{min-height:0}
-  .bignum{font-size:54px}
-  .sbar{grid-template-columns:20px minmax(0,1fr) 80px 44px}
-  .verdict{font-size:17px}
+  .jrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"co st" "co dt";row-gap:4px;padding:12px}
+  .jrow .jco{grid-area:co}.jrow .jst{grid-area:st;justify-self:end}.jrow .jdt{grid-area:dt;justify-self:end}.jrow .caret,.jrow .jcvf,.jrow .jtc,.jrow .jmn,.jwrap>.dots{display:none}
+  .jx{grid-template-columns:1fr;padding:4px 12px 14px}
+  .fgrid,.fgrid.three{grid-template-columns:1fr}
+  .steps3{grid-template-columns:1fr}
+  .cell{min-height:56px;align-items:center}.cell .chips{display:none}.cell .dd{display:flex}.cell .n{align-self:center}
+  .donutwrap{flex-wrap:wrap;justify-content:center}
+  .sflex{flex-direction:column;align-items:stretch}.sflex>.art{margin:0 auto}
+  .mini{display:none}
+  .dash{gap:10px}.kpi{min-height:104px}.kpi b{font-size:38px}
 }
-@media (prefers-reduced-motion: reduce){.caret{transition:none}}
+@media (prefers-reduced-motion:reduce){.side,.sw i::after,.savestat,.jrow .caret svg{transition:none}}
+
+.hshort{display:none}
+@media (max-width:860px){.hfull{display:none}.hshort{display:inline}}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M12 21c0-6 0-9 0-11M12 10C12 6 9 3 4 3c0 5 3 8 8 7ZM12 13c0-4 3-7 8-7 0 5-3 8-8 7Z"/></svg>מסע הקריירה שלי</div>
-  </header>
-
-  <div class="notice" id="notice" hidden></div>
-
-  <section class="card welcome" id="welcome" hidden>
-    <h1>לדעת מהן המשימות לביצוע בכל הגשה</h1>
-    <p>מקום אחד לכל המשרות שלך, עם תזכורת בתוך האפליקציה למה שדורש טיפול.</p>
-    <ol><li>מוסיפים משרה</li><li>קובעים משימות לביצוע ותאריך</li><li>נכנסים ל"לטיפול היום" ומתקדמים</li></ol>
-    <div class="acts"><button class="btn" id="first" type="button">הוספת משרה ראשונה</button><button class="btn-ghost" id="demo" type="button">טעינת נתוני הדגמה (בדויים)</button></div>
-    <p class="fine">המידע נשמר בדפדפן הזה בלבד, בלי סנכרון או גיבוי. ניקוי נתוני הדפדפן ימחק אותו.</p>
-  </section>
-
-  <nav class="tabs" id="tabs" aria-label="תצוגות" hidden>
-    <button type="button" class="btn-ghost" data-view="today" aria-pressed="true">לטיפול היום <b id="duecount"></b></button>
-    <button type="button" class="btn-ghost" data-view="list" aria-pressed="false">כל המשרות</button>
-  </nav>
-
-  <section id="view-today" hidden>
-    <div class="hero"><div><h1>לטיפול היום</h1><p class="sub" id="todaysub"></p></div>
-      <button class="btn" id="add2" type="button">הוספת משרה</button></div>
-    <div id="today"></div>
-  </section>
-
-  <section id="view-list" hidden>
-    <div class="hero">
-      <div>
-        <h1><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>המשרות שלי</h1>
-        <p class="sub" id="sub">טוען…</p>
-      </div>
-      <svg class="art" viewBox="0 0 340 120" aria-hidden="true"><path d="M0 120 C60 60 120 70 170 40 C220 10 280 60 340 120Z" fill="var(--hill1)"/><path d="M60 120 C110 70 150 55 190 50 C240 45 280 85 320 120Z" fill="var(--hill2)"/><path d="M175 120 C185 100 200 90 190 75 C182 64 196 52 202 46" stroke="#F4EBD8" stroke-width="7" fill="none" stroke-linecap="round"/><line x1="202" y1="46" x2="202" y2="14" stroke="var(--ink)" stroke-width="2"/><path d="M202 14 L222 19 L202 25Z" fill="#F0A35B"/><g stroke="var(--hill3)" stroke-width="2.5" stroke-linecap="round"><line x1="140" y1="24" x2="146" y2="32"/><line x1="152" y1="16" x2="154" y2="27"/><line x1="166" y1="22" x2="160" y2="30"/></g></svg>
-      <button class="btn" id="add" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>הוספת משרה</button>
-    </div>
-
-    <div class="stats" id="stats"></div>
-    <nav class="pills card" id="pipe" aria-label="סינון לפי שלב"></nav>
-    <div class="toolbar">
-      <div class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="חיפוש לפי חברה, תפקיד או הערה…" aria-label="חיפוש"></div>
-      <span class="lbl" id="filterlabel"></span>
-      <label><input type="checkbox" id="showclosed" style="width:auto;accent-color:var(--accent)"> הצגת תהליכים סגורים</label>
-    </div>
-    <div class="card listwrap">
-      <div class="thead"><span>חברה</span><span>תפקיד</span><span>שלב</span><span>סינון קו"ח</span><span>תאריך הגשה</span><span></span></div>
-      <main id="list"></main>
-    </div>
-  </section>
-
-</div>
+<div id="notice" class="notice" hidden></div>
+<div id="savestat" class="savestat" role="status" aria-live="polite"></div>
+<div id="app"></div>
 <script>
+'use strict';
+/* ================= constants ================= */
 const STAGES=[
-  {k:'prep',t:'בהכנה'},{k:'lead',t:'שיחה פתוחה'},{k:'applied',t:'הוגש'},
-  {k:'screen',t:'שיחת סינון'},{k:'interviews',t:'ראיונות'},{k:'advanced',t:'שלב מתקדם'},
-  {k:'offer',t:'הצעה'},{k:'rejected',t:'נדחה'},{k:'withdrew',t:'פרשתי'}
+  {k:'prep',t:'הכנה'},{k:'lead',t:'שיחה פתוחה'},{k:'applied',t:'הוגש'},{k:'screen',t:'שיחת סינון'},
+  {k:'interviews',t:'ראיונות'},{k:'advanced',t:'שלב מתקדם'},{k:'offer',t:'הצעה'},{k:'rejected',t:'נדחה'},{k:'withdrew',t:'ויתרתי'}
 ];
 const CLOSED=new Set(['rejected','withdrew']);
 const PROGRESSED=new Set(['screen','interviews','advanced','offer']);
 const CV={pending:'לא ידוע',passed:'עבר',failed:'לא עבר',na:'לא רלוונטי'};
-const CHANNELS=['','פנייה ישירה','הגשה באתר החברה','לינקדאין','לוח דרושים','חבר מביא חבר','היכרות / נטוורקינג'];
-
-let jobs={};          // id -> data
-let open=new Set();   // expanded ids
-let filter=null;      // stage key or null
-let store=null;       // storage adapter
-const timers={}, queues={}, dirty=new Set();
-
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHANNELS=['פנייה ישירה','הגשה באתר החברה','לינקדאין','לוח דרושים','חבר מביא חבר','היכרות / נטוורקינג'];
+const PICONS=['heart','chart','send','bulb','brief'];
+const AVC=['#E5DCF7','#C2D6F6','#CDEFE0','#FCD9B6','#F8C9C4','#FDEFC4','#C7E4F6'];
+const MAX_CV=5*1024*1024;
 const stageOf=k=>STAGES.find(s=>s.k===k)||STAGES[0];
-const isoDay=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const fmt=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return dd&&m&&y?`${dd}.${m}.${y}`:d};
 
-/* ---------- icons ---------- */
+/* Illustration slots. Put a data: URI (or a relative file path) in a slot to replace the placeholder. */
+const ART={hero:'',calm:'',success:'',lock:'',folder:'',plant:'',welcome:''};
+
+const QUOTES=[
+ {t:'התמדה היא לא ריצת מרתון אחת ארוכה, אלא הרבה ריצות קצרות ברצף.',a:'וולטר אליוט (בתרגום חופשי)'},
+ {t:'נופלים שבע פעמים, קמים שמונה.',a:'פתגם יפני'},
+ {t:'אומץ הוא לא תמיד שאגה. לפעמים הוא קול שקט בסוף היום שאומר: מחר ננסה שוב.',a:'מרי אן רדמאכר (בתרגום חופשי)'},
+ {t:'אפשר להיתקל בהרבה תבוסות בלי להיות מובסת.',a:'מאיה אנג\'לו (בתרגום חופשי)'},
+ {t:'את מחמיצה את כל הזריקות שאת לא זורקת.',a:'וויין גרצקי (בתרגום חופשי)'},
+ {t:'היום אין צורך לסיים הכול. מספיק להזיז משרה אחת צעד קדימה.'},
+ {t:'תשובה שלילית אומרת שהמשרה הזו לא התאימה, לא שאת לא מתאימה.'},
+ {t:'כל ראיון הוא אימון לראיון הבא, וגם הזדמנות לבדוק אם החברה מתאימה לך.'},
+ {t:'השקט בין ההגשה לתשובה הוא חלק מהתהליך, לא סימן לכישלון.'},
+ {t:'חיפוש עבודה הוא עבודה בפני עצמה. מותר לסיים אותה בשש בערב.'},
+ {t:'רשימה מסודרת היום, פחות לחץ בראיון מחר.'},
+ {t:'כשהכול איטי, פולואפ אחד או קשר חדש אחד עדיין מזיזים משהו.'},
+ {t:'הגשת בשבוע הזה? זה כבר שבוע שהתקדמת.'},
+ {t:'הניסיון שלך לא נמחק בגלל תשובה אחת. הוא עדיין שלך.'},
+ {t:'מותר לנוח בלי אשמה. מחר מתחילים מחדש מהמשימה הקלה ביותר.'}
+];
+/* ================= utils ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const isoDay=(off=0)=>{const d=new Date();d.setDate(d.getDate()+off);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const fmt=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return `${dd}.${m}.${y.slice(2)}`};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const str=(v,n=2000)=>typeof v==='string'?v.slice(0,n):'';
+const dateStr=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
+const initial=s=>{const t=String(s||'').trim();return t?[...t][0].toUpperCase():'?'};
+const avColor=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))>>>0;return AVC[h%AVC.length]};
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+
 const P={
-  prep:'<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
-  lead:'<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/>',
-  applied:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/>',
-  screen:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/>',
-  interviews:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/>',
-  advanced:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
-  offer:'<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.1 5.1 0 0 1 6.4-.7l.5.3a4.3 4.3 0 0 0 2.6.6L22 4M2 4l1.2 1.2a4 4 0 0 1 1.2 2.8V14l5 5"/>',
-  rejected:'<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',
-  withdrew:'<path d="M5 22V4M5 4h11l-2 4 2 4H5"/>',
-  check:'<path d="m5 12 5 5 9-10"/>',
-  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7M12 17h.01"/>',
-  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  today:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>',
+  jobs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',
   warn:'<path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
-  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
-  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-  rocket:'<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1ZM12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
-  edit:'<path d="M4 20h4L19 9l-4-4L4 16Z"/>',
-  note:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
-  route:'<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>',
-  download:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',
-  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  back:'<path d="m9 6 6 6-6 6"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>',
   ext:'<path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
-  brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  check:'<path d="m5 12 5 5 9-10"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  down2:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',
+  up2:'<path d="M12 20V9M7 14l5-5 5 5M4 4h16"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
   layers:'<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
-  building:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/>',
-  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
-  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+  flag:'<path d="M5 22V4M5 4h11l-2 4 2 4H5"/>',
+  heart:'<path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1Z"/>',
+  send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/>',
   bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
-  ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
-  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
-  doc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-  pencil2:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
-  send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z"/>'
+  brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  dots:'<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',
+  mtn:'<path d="M2 20 9 7l4 7 3-5 6 11Z"/>',
+  doc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'
 };
-const ic=(n,extra='')=>`<svg class="i" viewBox="0 0 24 24" ${extra}>${P[n]||''}</svg>`;
-const AVC=['#1F6B52','#2F6FC2','#7A4FB5','#C0392B','#B7801A','#2E8B8B','#8A4FB0','#4A7A2E','#3E5C9A'];
-const avColor=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.charCodeAt(0))>>>0;return AVC[h%AVC.length]};
-const initial=s=>{const t=String(s||'').trim();return t?t[0].toUpperCase():'?'};
-
-/* ---------- storage ---------- */
-function localStore(){
-  const KEY='job-tracker-course-v1';
-  let listener=null;
-  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
-  const write=o=>{localStorage.setItem(KEY,JSON.stringify(o))};
-  return {
-    kind:'local',
-    subscribe(fn){listener=fn;fn(read())},
-    async save(id,data){const o=read();o[id]=data;write(o)},
-    async remove(id){const o=read();delete o[id];write(o)},
-    newId(){return 'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-  };
-}
-/* one write at a time per document, debounced */
-function scheduleSave(id,delay=600){
-  clearTimeout(timers[id]);
-  dirty.add(id);
-  setSaved(id,'שומר…');
-  const handle=timers[id]=setTimeout(()=>{
-    const data=JSON.parse(JSON.stringify(jobs[id]||null));
-    if(!data)return;
-    queues[id]=(queues[id]||Promise.resolve()).then(()=>store.save(id,data))
-      .then(()=>{setSaved(id,'נשמר');if(timers[id]===handle)dirty.delete(id)})
-      .catch(()=>{setSaved(id,'השמירה נכשלה');showNotice('הדפדפן לא מאפשר לשמור. השינויים יאבדו ברענון הדף.')});
-  },delay);
-}
-function setSaved(id,txt){const el=document.querySelector(`.job[data-id="${id}"] .saved`);if(el)el.textContent=txt}
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
+const logoSvg='<svg class="i" viewBox="0 0 48 28" aria-hidden="true"><path d="M2 26 17 5l9 13 6-8 14 16"/></svg>';
 
 
+/* ================= storage ================= */
+const LS={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){showNotice('הדפדפן לא מאפשר לשמור, והשינויים יאבדו ברענון הדף.');return false}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+function showNotice(t){const n=$('#notice');n.hidden=false;n.textContent=t}
+let meta=LS.get('jt2-meta',null);
+if(!meta||!Array.isArray(meta.profiles))meta={profiles:[],last:null,lastBackup:null,migrated:false};
+const saveMeta=()=>LS.set('jt2-meta',meta);
+let pid=null, data=null, saveTimer=null;
+const pkey=id=>'jt2-p-'+id;
 
-/* ---------- render ---------- */
-function counts(){
-  const c={};STAGES.forEach(s=>c[s.k]=0);
-  Object.values(jobs).forEach(j=>{c[j.stage]=(c[j.stage]||0)+1});
-  return c;
+function normJob(j){
+  j=j&&typeof j==='object'?j:{};
+  const o={company:str(j.company,120),role:str(j.role,160),stage:STAGES.some(s=>s.k===j.stage)?j.stage:'prep',cv:CV[j.cv]?j.cv:'pending',
+    applied:dateStr(j.applied),url:str(j.url,500),description:str(j.description,8000),channel:str(j.channel,60),contact:str(j.contact,200),notes:str(j.notes,8000),
+    tasks:[],steps:[],created:+j.created||Date.now(),updated:+j.updated||Date.now()};
+  if(Array.isArray(j.tasks))o.tasks=j.tasks.slice(0,100).map(t=>({id:str(t&&t.id,40)||uid('t'),text:str(t&&t.text,300),date:dateStr(t&&t.date),done:!!(t&&t.done),doneDate:dateStr(t&&t.doneDate)}));
+  else if(str(j.next,300).trim())o.tasks.push({id:uid('t'),text:str(j.next,300),date:dateStr(j.nextDate),done:false,doneDate:''});
+  if(Array.isArray(j.steps))o.steps=j.steps.slice(0,200).map(s=>{const st=s&&STAGES.some(x=>x.k===s.stage)?s.stage:undefined;const r={date:dateStr(s&&s.date),text:str(s&&s.text,500)};if(st)r.stage=st;return r});
+  if(j.cvFile&&typeof j.cvFile==='object'&&str(j.cvFile.name,200))o.cvFile={name:str(j.cvFile.name,200),size:+j.cvFile.size||0};
+  return o;
 }
-function daysAgo(d){if(!d)return Infinity;const t=new Date(d+'T00:00:00');return (Date.now()-t.getTime())/864e5}
-function renderStats(){
-  const all=Object.values(jobs), c=counts();
-  const wk=all.filter(j=>daysAgo(j.applied)<7).length, pwk=all.filter(j=>{const d=daysAgo(j.applied);return d>=7&&d<14}).length;
-  const sent=all.filter(j=>j.applied||!['prep','lead'].includes(j.stage));
-  const answered=sent.filter(j=>PROGRESSED.has(j.stage)||j.cv==='passed');
-  const rate=sent.length?Math.round(answered.length/sent.length*100):0;
-  const adv=(c.interviews||0)+(c.advanced||0)+(c.offer||0);
-  const diff=wk-pwk;
-  const fun=[['prep','בהכנה'],['applied','הוגש / סינון'],['interviews','ראיונות'],['advanced','שלב מתקדם'],['offer','הצעה']];
-  const fv=[c.prep||0,(c.applied||0)+(c.screen||0),c.interviews||0,c.advanced||0,c.offer||0];
-  const fcol=['var(--s-applied)','#5BA4D9','var(--accent-2)','#8CC36A','#E8C46A'];
-  document.getElementById('stats').innerHTML=`
-    <div class="card stat"><div class="h">${ic('cal')}הוגשו השבוע</div><div class="n">${wk}</div><div class="s">(שבוע קודם: ${pwk})</div></div>
-    <div class="card stat"><div class="h">${ic('mail')}אחוז מענה</div><div class="n">${rate}%</div><div class="s">(${answered.length} מתוך ${sent.length})</div></div>
-    <div class="card stat"><div class="h">${ic('rocket')}בתהליך מתקדם</div><div class="n">${adv}</div><div class="s">(ראיונות / שלב מתקדם / הצעה)</div></div>
-    <div class="card funnel"><div><div class="ttl">משפך תהליכים (פעילים)</div><div class="bars">${fv.map((v,i)=>`<span style="width:${100-i*14}%;background:${fcol[i]};opacity:${v?1:.35}"></span>`).join('')}</div></div>
-      <div class="rows">${fun.map((f,i)=>`<div><span>${f[1]}</span><b>${fv[i]}</b></div>`).join('')}</div></div>`;
+function normData(d){
+  d=d&&typeof d==='object'?d:{};
+  const jobs={};
+  if(d.jobs&&typeof d.jobs==='object')Object.keys(d.jobs).slice(0,2000).forEach(k=>{jobs[str(k,60)]=normJob(d.jobs[k])});
+  const p=d.prefs&&typeof d.prefs==='object'?d.prefs:{};
+  const events=Array.isArray(d.events)?d.events.slice(0,500).map(e=>({id:str(e&&e.id,40)||uid('e'),text:str(e&&e.text,200),date:dateStr(e&&e.date),time:/^\d{2}:\d{2}$/.test(e&&e.time)?e.time:'',jobId:str(e&&e.jobId,60)})).filter(e=>e.date&&e.text):[];
+  return {jobs,events,prefs:{showClosed:!!p.showClosed,autoOpen:p.autoOpen!==false}};
 }
-function renderPipe(){
-  const c=counts();
-  document.getElementById('pipe').innerHTML=STAGES.map(s=>
-    `<button type="button" class="pill" style="--c:var(--s-${s.k})" data-stage="${s.k}" data-zero="${c[s.k]?0:1}" aria-pressed="${filter===s.k}">
-      <span class="top">${ic(s.k)}${c[s.k]}</span><span class="t">${s.t}</span></button>`).join('');
-  const active=Object.values(jobs).filter(j=>!CLOSED.has(j.stage)).length;
-  const closed=Object.values(jobs).length-active;
-  document.getElementById('sub').textContent=Object.keys(jobs).length?`${active} תהליכים פעילים, ${closed} סגורים`:'עוד אין משרות ברשימה';
-  document.getElementById('filterlabel').textContent=filter?`מסונן: ${stageOf(filter).t}`:'';
-  renderStats();
+function loadProfile(id){data=normData(LS.get(pkey(id),null));pid=id}
+let statTimer=null;
+function setStat(kind){
+  const el=$('#savestat');if(!el)return;clearTimeout(statTimer);
+  if(kind==='saving'){el.className='savestat on';el.textContent='שומר…'}
+  else if(kind==='saved'){el.className='savestat on ok';el.innerHTML=ic('check')+'נשמר';statTimer=setTimeout(()=>{el.className='savestat ok'},2200)}
+  else if(kind==='fail'){el.className='savestat on';el.style.color='var(--warn)';el.textContent='השמירה נכשלה'}
 }
-function sorted(){
-  const idx=k=>STAGES.findIndex(s=>s.k===k);
-  const showClosed=document.getElementById('showclosed').checked;
-  const q=(document.getElementById('q').value||'').trim().toLowerCase();
-  return Object.entries(jobs)
-    .filter(([,j])=>filter?j.stage===filter:(showClosed||!CLOSED.has(j.stage)))
-    .filter(([,j])=>!q||[j.company,j.role,j.next,j.notes,j.description,j.contact].join(' ').toLowerCase().includes(q))
-    .sort(([,a],[,b])=>{
-      const ca=CLOSED.has(a.stage),cb=CLOSED.has(b.stage);
-      if(ca!==cb)return ca?1:-1;
-      if(idx(a.stage)!==idx(b.stage))return idx(b.stage)-idx(a.stage);
-      return (b.updated||0)-(a.updated||0);
-    });
-}
-function cvChip(v){
-  const k=v||'pending';
-  const icn=k==='passed'?'check':k==='failed'?'x':'help';
-  return `<span class="chip cvchip ${k}">${ic(icn)}${CV[k]||CV.pending}</span>`;
-}
-function rowHTML(id,j){
-  const s=stageOf(j.stage);
-  const isOpen=open.has(id);
-  let when=j.applied?`<span>${fmt(j.applied)}</span>`:(j.stage==='prep'||j.stage==='lead'?'<span class="meta">טרם הוגש</span>':`<span class="chip warnchip">${ic('warn')}ללא תאריך</span>`);
-  return `<article class="job ${CLOSED.has(j.stage)?'closed':''} ${isOpen?'isopen':''}" data-id="${id}">
-    <button type="button" class="row" aria-expanded="${isOpen}">
-      <span class="co"><span class="av" style="background:${avColor(j.company)}">${esc(initial(j.company))}</span><b dir="auto">${esc(j.company)||'ללא שם חברה'}</b></span>
-      <span class="ro"><span dir="auto">${esc(j.role)||'<span class="meta">תפקיד לא צוין</span>'}</span> <small>· קו"ח: ${CV[j.cv]||CV.pending}</small></span>
-      <span class="stagecol"><span class="chip" style="--c:var(--s-${s.k})">${ic(s.k)}${s.t}</span></span>
-      <span class="cvcol">${cvChip(j.cv)}</span>
-      <span class="when">${when}</span>
-      <span class="caret" aria-hidden="true">${ic('down')}</span>
-    </button>
-    <div class="detail" ${isOpen?'':'hidden'}>${isOpen?detailHTML(id,j):''}</div>
-  </article>`;
-}
-function opts(list,val){return list.map(([k,t])=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(t)}</option>`).join('')}
-function detailHTML(id,j){
-  const steps=(j.steps||[]).map((st,i)=>`<div class="step">
-      <span class="dot">${ic('check')}</span>
-      <div class="body"><input type="date" data-step="${i}" data-sf="date" value="${esc(st.date)}" aria-label="תאריך השלב">
-      <textarea rows="1" data-step="${i}" data-sf="text" placeholder="מה קרה בשלב הזה?">${esc(st.text)}</textarea></div>
-      <button type="button" class="x" data-delstep="${i}" aria-label="מחיקת שלב">×</button></div>`).join('');
-  return `<div class="dgrid">
-    <div class="box"><h4>${ic('pencil2')}פרטי המשרה</h4><div class="fgrid">
-      <div class="nextbox"><label class="f"><span>משימות לביצוע</span><input dir="auto" data-f="next" placeholder="למשל: לשלוח פולואפ" value="${esc(j.next)}"></label>
-      <label class="f"><span>עד מתי</span><input type="date" data-f="nextDate" value="${esc(j.nextDate)}"></label></div>
-      <label class="f"><span>חברה</span><input dir="auto" data-f="company" value="${esc(j.company)}"></label>
-      <label class="f"><span>תפקיד</span><input dir="auto" data-f="role" value="${esc(j.role)}"></label>
-      <label class="f"><span>שלב בתהליך</span><select data-f="stage">${opts(STAGES.map(s=>[s.k,s.t]),j.stage)}</select></label>
-      <label class="f"><span>סינון קו"ח</span><select data-f="cv" class="${j.cv==='passed'?'cv-passed':''}">${opts(Object.entries(CV),j.cv||'pending')}</select></label>
-      <label class="f"><span>תאריך הגשה</span><input type="date" data-f="applied" value="${esc(j.applied)}"></label>
-      <label class="f"><span>ערוץ הגשה</span><select data-f="channel">${opts(CHANNELS.map(c=>[c,c||'—']),j.channel||'')}</select></label>
-      <label class="f"><span>קישור למשרה</span><span class="linkline"><input type="url" data-f="url" placeholder="https://" value="${esc(j.url)}">${/^https?:\/\//i.test(j.url||'')?`<a href="${esc(j.url)}" target="_blank" rel="noopener" aria-label="פתיחת המשרה">${ic('ext')}</a>`:''}</span></label>
-      <label class="f"><span>איש קשר</span><input dir="auto" data-f="contact" placeholder="שם, תפקיד" value="${esc(j.contact)}"></label>
-    </div></div>
-    <div class="box"><h4>${ic('note')}הערות אישיות</h4><textarea dir="auto" data-f="notes" rows="5">${esc(j.notes)}</textarea>
-      ${cvFileHTML(j)}
-      <h4 style="margin-top:14px">${ic('doc')}תיאור המשרה</h4><textarea dir="auto" data-f="description" rows="5">${esc(j.description)}</textarea></div>
-    <div class="box"><h4>${ic('route')}ציר התהליך</h4><div class="tl">${steps||'<span class="meta">עוד לא נרשמו שלבים.</span>'}</div>
-      <button type="button" class="btn-ghost btn-outline" data-addstep style="margin-top:12px">${ic('plus')}הוספת שלב</button></div>
-  </div>
-  <div class="dfoot">
-    <span></span>
-    <span style="display:flex;gap:16px;align-items:center"><span class="saved"></span><button type="button" class="del" data-del>${ic('trash')}מחיקה</button></span>
-  </div>`;
-}
-function groups(){
-  const g={late:[],now:[],plan:[],soon:[]}, t=isoDay(), week=isoDay(7);
-  Object.entries(jobs).filter(([,j])=>!CLOSED.has(j.stage)).forEach(e=>{
-    const j=e[1];
-    if(!(j.next||'').trim()||!j.nextDate)g.plan.push(e);
-    else if(j.nextDate<t)g.late.push(e);
-    else if(j.nextDate===t)g.now.push(e);
-    else if(j.nextDate<=week)g.soon.push(e);
-  });
-  [g.late,g.now,g.soon].forEach(a=>a.sort((x,y)=>x[1].nextDate.localeCompare(y[1].nextDate)));
-  return g;
-}
-function taskHTML(id,j,kind){
-  const planned=kind!=='plan', color={late:'var(--warn)',now:'var(--accent)',plan:'var(--amber)',soon:'var(--line)'}[kind];
-  const who=`<bdi>${esc(j.company)||'ללא שם חברה'}</bdi>${j.role?' · <bdi>'+esc(j.role)+'</bdi>':''}`;
-  const title=planned?esc(j.next):(esc(j.next)||'עוד לא נקבעו משימות לביצוע');
-  return `<div class="card task" style="--c:${color}" data-id="${id}">
-    <div><b dir="auto">${title}</b><span class="meta">${who} · ${stageOf(j.stage).t}${j.nextDate&&planned?' · '+fmt(j.nextDate):''}</span></div>
-    <div class="tacts">${planned?'<button type="button" class="btn-ghost btn-outline" data-act="done">בוצע</button><button type="button" class="btn-ghost" data-act="later">דחייה ל־3 ימים מהיום</button>':''}<button type="button" class="btn-ghost" data-act="open">${planned?'פתיחת המשרה':'קביעת משימה ותאריך'}</button></div></div>`;
-}
-function renderToday(){
-  const g=groups(), due=g.late.length+g.now.length;
-  document.getElementById('duecount').textContent=due?`(${due})`:'';
-  document.getElementById('todaysub').textContent=due?`משימות שהגיע זמנן: ${due}`:'אין משימות להיום או באיחור';
-  const names={late:'באיחור',now:'להיום',plan:'חסרים משימות לביצוע או תאריך',soon:'ב־7 הימים הקרובים'};
-  const html=Object.keys(names).filter(k=>g[k].length).map(k=>`<div class="group"><h2>${names[k]} (${g[k].length})</h2>${g[k].map(([id,j])=>taskHTML(id,j,k)).join('')}</div>`).join('');
-  document.getElementById('today').innerHTML=html||'<div class="empty">אין כרגע מה להציג כאן. כל המשרות נמצאות בלשונית "כל המשרות".</div>';
-}
-let view='today';
-function applyView(){
-  const has=Object.keys(jobs).length>0;
-  document.getElementById('welcome').hidden=has;
-  document.getElementById('tabs').hidden=!has;
-  document.getElementById('view-today').hidden=!has||view!=='today';
-  document.getElementById('view-list').hidden=!has||view!=='list';
-  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-}
-function render(){
-  applyView();
-  renderToday();
-  renderPipe();
-  const list=document.getElementById('list');
-  const rows=sorted();
-  if(!rows.length){
-    list.innerHTML=`<div class="empty">${Object.keys(jobs).length?'אין משרות שמתאימות לסינון.':'הרשימה ריקה. לחצי על "הוספת משרה" כדי להתחיל.'}</div>`;
-    return;
-  }
-  list.innerHTML=rows.map(([id,j])=>rowHTML(id,j)).join('');
-}
-function editing(){const a=document.activeElement;return a&&a.closest&&a.closest('.detail')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)}
+function saveSoon(){clearTimeout(saveTimer);setStat('saving');saveTimer=setTimeout(flush,250)}
+function flush(){const had=saveTimer!==null;clearTimeout(saveTimer);saveTimer=null;if(pid&&data){const ok=LS.set(pkey(pid),data);if(had)setStat(ok?'saved':'fail')}}
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 
-/* ---------- events ---------- */
-document.getElementById('pipe').addEventListener('click',e=>{
-  const b=e.target.closest('.pill');if(!b)return;
-  filter=filter===b.dataset.stage?null:b.dataset.stage;render();
-});
-document.getElementById('showclosed').addEventListener('change',render);
-document.getElementById('q').addEventListener('input',render);
-function addJob(){
-  if(!store)return;
-  view='list';
-  const id=store.newId();
-  const now=Date.now();
-  jobs[id]={company:'',role:'',stage:'prep',cv:'pending',applied:'',url:'',description:'',channel:'',contact:'',notes:'',next:'',nextDate:'',steps:[],created:now,updated:now};
-  open.add(id);filter=null;document.getElementById('q').value='';render();scheduleSave(id,0);
-  const el=document.querySelector(`.job[data-id="${id}"] [data-f="company"]`);if(el)el.focus();
-}
-['add','add2','first'].forEach(b=>document.getElementById(b).addEventListener('click',addJob));
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.view;render()});
-document.getElementById('today').addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;
-  const id=b.closest('.task').dataset.id, j=jobs[id];
-  if(b.dataset.act==='open'){
-    view='list';filter=null;document.getElementById('q').value='';open.add(id);render();
-    const el=document.querySelector(`.job[data-id="${id}"] [data-f="next"]`);if(el){el.scrollIntoView({block:'center'});el.focus()}
-    return;
-  }
-  if(b.dataset.act==='done'){j.steps=[...(j.steps||[]),{date:isoDay(),text:'בוצע: '+j.next}];j.next='';j.nextDate=''}
-  else j.nextDate=isoDay(3);
-  touch(id);render();
-});
-const list=document.getElementById('list');
-list.addEventListener('click',e=>{
-  const art=e.target.closest('.job');if(!art)return;const id=art.dataset.id;const j=jobs[id];
-  if(e.target.closest('[data-cvget]')){getCV(id);return}
-  const cd=e.target.closest('[data-cvdel]');
-  if(cd){
-    if(cd.dataset.confirm!=='1'){cd.dataset.confirm='1';cd.textContent='ללחוץ שוב להסרה';return}
-    removeCVData(id);delete j.cvFile;touch(id);render();return;
-  }
-  if(e.target.closest('.row')){open.has(id)?open.delete(id):open.add(id);render();return}
-  if(e.target.closest('[data-addstep]')){j.steps=[...(j.steps||[]),{date:isoDay(),text:''}];touch(id);render();
-    const t=document.querySelectorAll(`.job[data-id="${id}"] .step textarea`);if(t.length)t[t.length-1].focus();return}
-  const ds=e.target.closest('[data-delstep]');
-  if(ds){j.steps=j.steps.filter((_,i)=>i!==+ds.dataset.delstep);touch(id);render();return}
-  const del=e.target.closest('[data-del]');
-  if(del){
-    if(del.dataset.confirm!=='1'){del.dataset.confirm='1';del.innerHTML=`${ic('trash')}ללחוץ שוב למחיקה סופית`;setTimeout(()=>{if(del.isConnected){del.dataset.confirm='';del.innerHTML=`${ic('trash')}מחיקה`}},4000);return}
-    delete jobs[id];open.delete(id);removeCVData(id);render();store.remove(id).catch(()=>{});
-  }
-});
-function touch(id){jobs[id].updated=Date.now();scheduleSave(id)}
-list.addEventListener('input',e=>{
-  const art=e.target.closest('.job');if(!art)return;const id=art.dataset.id;const j=jobs[id];
-  if(e.target.dataset.f){j[e.target.dataset.f]=e.target.value}
-  else if(e.target.dataset.step!==undefined){j.steps[+e.target.dataset.step][e.target.dataset.sf]=e.target.value}
-  else return;
-  touch(id);
-});
-list.addEventListener('change',e=>{
-  if(e.target.matches('[data-cvup]')){const file=e.target.files[0];if(file)attachCV(e.target.closest('.job').dataset.id,file);return}
-  if(e.target.matches('select,input[type="date"],input[type="url"]')){
-    const art=e.target.closest('.job');const id=art.dataset.id;
-    const keep=e.target.dataset.f;render();
-    const el=document.querySelector(`.job[data-id="${id}"] [data-f="${keep}"]`);if(el)el.focus();
-  }
-});
-list.addEventListener('focusout',()=>{setTimeout(()=>{if(!editing()&&pendingRender){pendingRender=false;render()}},0)});
-let pendingRender=false;
-
-function onData(o){
-  dirty.forEach(id=>{if(jobs[id])o[id]=jobs[id]});
-  jobs=o;
-  if(editing()){pendingRender=true;renderPipe()}else render();
-}
-
-/* ---------- CV files: kept in this browser (IndexedDB) ---------- */
-const MAX_CV=5*1024*1024;
-let downloadsNs=null;
-if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{downloadsNs=d}).catch(()=>{});
-function fileOp(mode,fn){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open('job-tracker-course-files',1);
-    req.onupgradeneeded=()=>req.result.createObjectStore('cv');
-    req.onerror=()=>reject(req.error);
-    req.onsuccess=()=>{
-      const db=req.result, tx=db.transaction('cv',mode), r=fn(tx.objectStore('cv'));
-      tx.oncomplete=()=>{db.close();resolve(r.result)};
-      tx.onerror=tx.onabort=()=>{db.close();reject(tx.error)};
+/* CV files in IndexedDB, keyed by profile|job */
+function idb(mode,fn){
+  return new Promise((res,rej)=>{
+    let rq;try{rq=indexedDB.open('job-tracker-course-files',1)}catch(e){return rej(e)}
+    rq.onupgradeneeded=()=>rq.result.createObjectStore('cv');
+    rq.onerror=()=>rej(rq.error);
+    rq.onsuccess=()=>{
+      const db=rq.result,tx=db.transaction('cv',mode);let r;
+      try{r=fn(tx.objectStore('cv'))}catch(e){db.close();return rej(e)}
+      tx.oncomplete=()=>{db.close();res(r&&r.result)};
+      tx.onerror=tx.onabort=()=>{db.close();rej(tx.error)};
     };
   });
 }
-function cvFileHTML(j){
+const putFile=(p,j,buf)=>idb('readwrite',s=>s.put(buf,p+'|'+j));
+const getFile=(p,j)=>idb('readonly',s=>s.get(p+'|'+j));
+const delFile=(p,j)=>idb('readwrite',s=>s.delete(p+'|'+j)).catch(()=>{});
+const delProfileFiles=p=>idb('readwrite',s=>s.delete(IDBKeyRange.bound(p+'|',p+'|￿'))).catch(()=>{});
+
+/* downloads: Claude page capability, or a normal download outside Claude */
+let dl=null;
+if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+async function saveBlob(name,blob){
+  if(dl){try{await dl.save({filename:name,data:blob});return true}catch(e){if(e&&e.code==='declined')return false;throw e}}
+  if(window.claude)throw new Error('unavailable');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);return true;
+}
+
+/* PIN (checked in this browser only; not real security) */
+async function hashPin(pin,salt){
+  const s=salt+':'+pin;
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return 'f'+h;
+}
+const pinFails={};
+
+/* ================= state ================= */
+const now=new Date();
+const state={quote:null,fStage:'',fCv:'',sort:null,jobsView:'list',todayRange:'week',todayJob:'',rowMenu:null,view:'profiles',jobId:null,tab:'details',filter:null,q:'',collapsed:new Set(),calY:now.getFullYear(),calM:now.getMonth(),calSel:isoDay(),
+  drawer:false,expanded:new Set(),modal:null,menu:null,selPid:null,editPid:null,pinFor:null,pinNext:null,pinErr:'',forgot:false,pfErr:'',pfIcon:'brief',msg:'',focus:null};
+
+/* ================= derived data ================= */
+const jobsArr=()=>Object.entries(data.jobs);
+function everProgressed(j){return PROGRESSED.has(j.stage)||j.steps.some(s=>s.stage&&PROGRESSED.has(s.stage))}
+function stats(){
+  const all=jobsArr().map(e=>e[1]);
+  const wk=all.filter(j=>j.applied&&j.applied>isoDay(-7)&&j.applied<=isoDay()).length;
+  const sent=all.filter(j=>j.applied||!['prep','lead'].includes(j.stage));
+  const prog=sent.filter(everProgressed);
+  return {wk,sent:sent.length,prog:prog.length,rate:sent.length?Math.round(prog.length/sent.length*100):0};
+}
+const FLOW=['prep','lead','applied','screen','interviews','advanced','offer'];
+function reachLevel(j){
+  let l=FLOW.indexOf(j.stage);
+  j.steps.forEach(x=>{const i=FLOW.indexOf(x.stage);if(i>l)l=i});
+  if(j.applied&&l<2)l=2;
+  return l;
+}
+function funnelData(){
+  const all=jobsArr().map(e=>e[1]),lv=all.map(reachLevel);
+  const rows=[['נוספו למעקב',0],['הוגשו',2],['שיחת סינון',3],['ראיונות',4],['שלב מתקדם',5],['הצעה',6]]
+    .map(([t,i])=>({t,n:lv.filter(l=>l>=i).length}));
+  return {rows,rejected:all.filter(j=>j.stage==='rejected').length,withdrew:all.filter(j=>j.stage==='withdrew').length};
+}
+function stageCounts(){const c={};STAGES.forEach(s=>c[s.k]=0);jobsArr().forEach(([,j])=>c[j.stage]++);return c}
+function todayItems(){
+  const t=isoDay(),w=isoDay(7),G={late:[],now:[],plan:[],soon:[]};
+  for(const [id,j] of jobsArr()){
+    if(CLOSED.has(j.stage))continue;
+    const open=j.tasks.filter(x=>!x.done);
+    if(!open.length){G.plan.push({id,j});continue}
+    for(const x of open){
+      if(!x.date)G.plan.push({id,j,x});
+      else if(x.date<t)G.late.push({id,j,x});
+      else if(x.date===t)G.now.push({id,j,x});
+      else if(x.date<=w)G.soon.push({id,j,x});
+    }
+  }
+  ['late','now','soon'].forEach(k=>G[k].sort((a,b)=>a.x.date.localeCompare(b.x.date)));
+  return G;
+}
+function dueCount(){const G=todayItems();return G.late.length+G.now.length}
+function calEvents(){
+  const t=isoDay(),ev={};
+  const add=(d,e)=>{if(d)(ev[d]=ev[d]||[]).push(e)};
+  for(const [id,j] of jobsArr()){
+    if(j.applied)add(j.applied,{type:'done',text:'הוגשה משרה',id,j,kind:'applied'});
+    for(const s of j.steps){
+      if(!s.date)continue;
+      const txt=(s.text||'').trim()||'שלב בתהליך';
+      if(s.date===j.applied&&/^הגשה/.test(txt))continue;
+      add(s.date,{type:s.date<=t?'done':'plan',text:txt,id,j,kind:'step'});
+    }
+    for(const x of j.tasks){
+      if(x.done)add(x.doneDate||x.date,{type:'done',text:'בוצע: '+(x.text||'משימה'),id,j,kind:'task'});
+      else if(x.date&&!CLOSED.has(j.stage))add(x.date,{type:x.date<t?'late':'plan',text:x.text||'משימה',id,j,x,kind:'open'});
+    }
+  }
+  for(const e of data.events){const j=e.jobId&&data.jobs[e.jobId];add(e.date,{type:e.date<t?'done':'plan',text:e.text,time:e.time,id:e.jobId||'',j:j||null,ev:e,kind:'event'})}
+  return ev;
+}
+function nearestTask(j){
+  const open=j.tasks.filter(x=>!x.done);
+  const dated=open.filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date));
+  return dated[0]||open[0]||null;
+}
+
+/* ================= views ================= */
+Object.assign(P,{
+  home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>',
+  pencil:'<path d="M4 20h4L19 9l-4-4L4 16Zm10-14 4 4"/>',
+  building:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  clip:'<path d="m21 11-9 9a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/>',
+  tree:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>',
+  note:'<path d="M5 4h14v11l-5 5H5Z"/><path d="M14 20v-5h5"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/>',
+  pulse:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+  chevL:'<path d="m15 6-6 6 6 6"/>',
+  sort:'<path d="M8 5v14M5 16l3 3 3-3M16 19V5M13 8l3-3 3 3"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/>',
+  taskadd:'<rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 12l2 2 4-4M19 3v5M16.5 5.5h5"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.2"/>'
+});
+const MARK='<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 33C6 14 16 6 35 6C35 25 26 35 6 33Z" fill="#C86A49"/><path d="M7 32 22 17" stroke="#F7EFE4" stroke-width="2.6" stroke-linecap="round"/></svg>';
+function art(name,cls){
+  if(ART[name])return `<img class="art ${cls}" src="${esc(ART[name])}" alt="">`;
+  if(name==='lamp')return `<svg class="art ${cls}" viewBox="0 0 280 190" aria-hidden="true"><rect x="0" y="165" width="280" height="25" fill="#E8B48F"/><rect x="38" y="125" width="42" height="42" rx="4" fill="#F4E8CF"/><path d="M58 125C40 100 28 80 20 60C48 62 66 84 58 125Z" fill="#3E5B43"/><path d="M60 125C66 92 84 70 108 62C106 96 90 118 60 125Z" fill="#4C6A4D"/><rect x="96" y="150" width="130" height="16" rx="3" fill="#6E8070"/><rect x="104" y="138" width="110" height="13" rx="3" fill="#8FA08E"/><path d="M150 138 170 70 200 36" stroke="#C86A49" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M178 36c14-18 46-10 48 14l-38 6Z" fill="#C86A49"/><path d="M196 58 232 160H150Z" fill="#F7E1C6" opacity=".7"/></svg>`;
+  if(name==='folder')return `<svg class="art ${cls}" viewBox="0 0 200 170" aria-hidden="true"><rect x="40" y="10" width="86" height="90" rx="6" fill="#F4E8CF" transform="rotate(-8 80 60)"/><path d="M30 70h50l12 14h80a8 8 0 0 1 8 8v62a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V78a8 8 0 0 1 8-8Z" fill="#C86A49"/><path d="M82 140a18 18 0 1 1 8-34 22 22 0 0 1 40 6 14 14 0 0 1-2 28Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M104 144v-24m-9 8 9-9 9 9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+  return `<svg class="art ${cls}" viewBox="0 0 220 150" aria-hidden="true"><path d="M10 150A95 95 0 0 1 105 20V150Z" fill="#8EA3BD"/><rect x="0" y="96" width="78" height="54" fill="#C86A49"/><path d="M122 140C108 96 128 50 176 18C190 66 166 118 122 140Z" fill="#3E5B43"/><path d="M122 140C104 108 76 88 52 88C62 120 92 142 122 140Z" fill="#4C6A4D"/><path d="M122 140C128 96 150 70 176 60" stroke="#8EA3BD" stroke-width="2" fill="none"/></svg>`;
+}
+const gname=j=>esc(j.company)||'ללא שם חברה';
+const fmtShort=d=>new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'short'}).format(new Date(d+'T00:00:00'));
+const DAYSHORT=['א','ב','ג','ד','ה','ו','ש'];
+function dchip(date){
+  const t=isoDay();
+  if(!date)return '<span class="chip none">ללא תאריך</span>';
+  if(date===t)return '<span class="chip now">היום</span>';
+  if(date===isoDay(1))return '<span class="chip soon">מחר</span>';
+  if(date===isoDay(-1))return '<span class="chip late">אתמול</span>';
+  return `<span class="chip ${date<t?'late':'soon'}">${fmtShort(date)}</span>`;
+}
+function greet(){const h=new Date().getHours();return h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'}
+function plannedInterviews(){
+  const t=isoDay();let n=0;
+  for(const [,j] of jobsArr()){if(CLOSED.has(j.stage))continue;n+=j.steps.filter(s=>s.date>=t&&/ראיון|שיחת|שיחה/.test(s.text)).length}
+  n+=data.events.filter(e=>e.date>=t&&/ראיון|שיחת|שיחה/.test(e.text)).length;
+  return n;
+}
+function distParts(){
+  const c=stageCounts();
+  return [{t:'הכנה',n:c.prep+c.lead,c:'#EADFCB'},{t:'הוגשו',n:c.applied,c:'#A9B66B'},{t:'בתהליך',n:c.screen+c.interviews+c.advanced,c:'#A9BBD0'},{t:'הצעה',n:c.offer,c:'#D98B6C'},{t:'נסגרו',n:c.rejected+c.withdrew,c:'#D5D7DE'}];
+}
+function donutSVG(parts,total){
+  const r=52,C=2*Math.PI*r;let off=0;
+  const segs=parts.filter(p=>p.n>0).map(p=>{const len=C*p.n/total,s=`<circle cx="70" cy="70" r="${r}" fill="none" stroke="${p.c}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`;off+=len;return s}).join('');
+  return `<svg class="donut" viewBox="0 0 140 140" role="img" aria-label="התפלגות משרות לפי שלב"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#EFE7DA" stroke-width="22"/>${segs}<text x="70" y="76" font-size="28" font-weight="800" fill="#27312B">${total}</text><text x="70" y="95" font-size="12.5" fill="#6F7369" style="font-family:Assistant,Arial">משרות</text></svg>`;
+}
+function sideHTML(){
+  const items=[['home','ראשי','home'],['jobs','כל המשרות','jobs'],['today','לטיפול היום','today'],['calendar','יומן','cal'],['profiles','פרופילים','user'],['settings','הגדרות וגיבוי','gear']];
+  const cur=state.view==='job'?'jobs':state.view;
+  const due=dueCount();
+  const p=meta.profiles.find(x=>x.id===pid),c=p?{n:jobsArr().length}:null;
+  return `<aside class="side ${state.drawer?'open':''}" id="side">
+    <div class="sidehead"><div class="brand">${MARK}<span>מסע הקריירה שלי<small>מעקב משרות</small></span></div></div>
+    ${p?`<button type="button" class="pswitch" data-act="nav" data-v="profiles" aria-label="החלפת פרופיל"><span class="pi">${ic(p.icon)}</span><span class="tx"><b>${esc(p.name)}</b><small>${c.n} משרות · החלפת פרופיל</small></span>${ic('down')}</button>`:''}
+    <nav class="nav" aria-label="ניווט ראשי">${items.map(([v,t,i])=>`${v==='settings'?'<div class="sp"></div>':''}<button type="button" data-act="nav" data-v="${v}" ${cur===v?'aria-current="page"':''}>${ic(i)}${t}${v==='today'&&due?`<span class="badge">${due}</span>`:''}</button>`).join('')}</nav>
+    <svg class="sideart" viewBox="0 0 256 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M30 130A72 72 0 0 1 102 58 72 72 0 0 1 174 130Z" fill="#C86A49"/><path d="M130 130V76a62 62 0 0 1 124 0V130Z" fill="#A9B596"/></svg>
+  </aside>`;
+}
+
+function welcomeHTML(){
+  return `<section class="card hero">
+    ${art('welcome','art-mid')}
+    <h1>לדעת מהן המשימות לביצוע בכל הגשה</h1>
+    <p>ניהול פשוט של תהליך חיפוש העבודה שלך, מההגשה ועד התשובה.</p>
+    <div class="steps3">
+      <div class="step3" style="--c:var(--lav)">${ic('jobs')}שומרים כל משרה שהגשת אליה</div>
+      <div class="step3" style="--c:var(--g-now)">${ic('today')}קובעים משימות ותאריכים</div>
+      <div class="step3" style="--c:var(--yellow)">${ic('flag')}עוקבים אחרי ההתקדמות</div>
+    </div>
+    <div class="acts"><button class="btn" type="button" data-act="addjob">הוספת משרה ראשונה ${ic('plus')}</button>
+    <button class="btn2" type="button" data-act="demo">טעינת נתוני הדגמה</button></div>
+    <p class="fine">${ic('lock')}המידע נשמר בדפדפן הזה בלבד. ניקוי נתוני הדפדפן ימחק אותו.</p>
+  </section>`;
+}
+function quoteIdx(){if(state.quote===null){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);state.quote=n%QUOTES.length}return state.quote}
+function profileCounts(id){const d=normData(LS.get(pkey(id),null));const all=Object.values(d.jobs);return {n:all.length,a:all.filter(j=>!CLOSED.has(j.stage)).length}}
+function viewProfiles(){
+  if(!meta.profiles.length)return viewPfForm(true);
+  const sel=state.selPid&&meta.profiles.some(p=>p.id===state.selPid)?state.selPid:(meta.profiles.find(p=>p.id===pid)||meta.profiles.find(p=>p.id===meta.last)||meta.profiles[0]).id;
+  return `<div class="formcard" style="max-width:520px"><div style="text-align:center">${art('hero','art-hero')}</div><h1>בחירת פרופיל</h1><p>בחרי את הפרופיל שבו שמורות המשרות שלך, או צרי פרופיל חדש.</p>
+    <div class="plist" role="radiogroup" aria-label="פרופילים">${meta.profiles.map(p=>{const c=profileCounts(p.id),on=p.id===sel;
+      return `<div style="position:relative"><div class="pcard" role="radio" tabindex="0" aria-checked="${on}" data-act="pick" data-id="${p.id}"><span class="radio"></span><span class="ptxt"><b dir="auto">${esc(p.name)}</b><span class="meta">${c.n} משרות${c.a?` · ${c.a} פעילות`:''}${p.pinHash?' · מוגן בקוד':''}</span></span>${p.pinHash?ic('lock'):''}<span class="pi">${ic(p.icon)}</span><button type="button" class="dots" data-act="pmenu" data-id="${p.id}" aria-label="אפשרויות לפרופיל ${esc(p.name)}">${ic('dots')}</button></div>
+      ${state.menu===p.id?`<div class="menu"><button type="button" data-act="pedit" data-id="${p.id}">עריכת פרופיל</button><button type="button" data-act="pdel" data-id="${p.id}" style="color:var(--warn)">מחיקת פרופיל</button></div>`:''}</div>`}).join('')}</div>
+    <div class="acts"><button class="btn" type="button" data-act="pcontinue">${ic('back')}המשך</button><button class="btn2" type="button" data-act="pnew">יצירת פרופיל חדש ${ic('plus')}</button></div>
+    <p class="fine">${ic('lock')}הנתונים נשמרים בדפדפן הזה בלבד. כדאי לייצא גיבוי מדי פעם.</p></div>`;
+}
+function viewPfForm(first){
+  const ed=state.editPid?meta.profiles.find(p=>p.id===state.editPid):null;
+  const icon=state.pfIcon||'brief';
+  return `<div class="card formcard">${first?`<div style="text-align:center">${art('lock','art-small')}</div>`:''}<h1>${ed?'עריכת פרופיל':first?'יצירת הפרופיל הראשון':'יצירת פרופיל חדש'}</h1>
+    <p>${first?'כל פרופיל הוא לוח משרות נפרד, למשל לחיפוש עבודה בתחום מסוים.':'לוח משרות נפרד עם הנתונים שלו.'}</p>
+    <label class="f">שם הפרופיל<input id="pfname" dir="auto" maxlength="40" value="${esc(ed?ed.name:(first?'הפרופיל שלי':''))}" placeholder="למשל: ניהול מוצר בבריאות"></label>
+    <div class="meta" style="font-weight:700;margin-bottom:6px">בחירת אייקון</div>
+    <div class="iconrow">${PICONS.map(i=>`<button type="button" data-act="picon" data-i="${i}" aria-pressed="${icon===i}" aria-label="אייקון">${ic(i)}</button>`).join('')}</div>
+    <label class="f">${ed&&ed.pinHash?'קוד PIN חדש (4 ספרות, אפשר להשאיר ריק)':'קוד PIN (4 ספרות, לא חובה)'}<input id="pfpin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></label>
+    ${ed&&ed.pinHash?'<label class="toggle" style="margin-bottom:10px"><input type="checkbox" id="pfrm"> הסרת הקוד מהפרופיל</label>':''}
+    <p class="meta" style="margin:0 0 8px">הקוד נבדק בדפדפן הזה בלבד. הוא מפריד בין פרופילים, ואינו הגנה מלאה על המידע.</p>
+    <div class="err" role="alert">${esc(state.pfErr)}</div>
+    <div class="acts"><button class="btn" type="button" data-act="psave">${ed?'שמירה':'יצירת פרופיל'}</button>${meta.profiles.length||ed?'<button class="btn2" type="button" data-act="pcancel">ביטול</button>':''}</div></div>`;
+}
+function viewPin(){
+  const p=meta.profiles.find(x=>x.id===state.pinFor);if(!p){state.view='profiles';return viewProfiles()}
+  return `<div class="card formcard" style="text-align:center"><h1>כניסה לפרופיל</h1><p>הפרופיל "<bdi>${esc(p.name)}</bdi>" מוגן בקוד PIN.</p>
+    <div class="pin" id="pinbox">${[0,1,2,3].map(i=>`<input type="password" inputmode="numeric" maxlength="1" autocomplete="off" data-pin="${i}" aria-label="ספרה ${i+1}">`).join('')}</div>
+    <div class="err" role="alert">${esc(state.pinErr)}</div>
+    <div class="acts"><button class="btn2" type="button" data-act="pcancel">ביטול</button><button class="link" type="button" data-act="forgot">שכחתי קוד PIN</button></div>
+    ${state.forgot?`<div class="warncard" style="text-align:right">אי אפשר לשחזר קוד PIN. אפשר למחוק את הפרופיל ואת כל הנתונים שבו, ואז ליצור אותו מחדש או לשחזר מגיבוי.<div class="acts" style="margin-top:8px"><button class="btn2 red" type="button" data-act="pforce">מחיקת הפרופיל</button></div></div>`:''}</div>`;
+}
+function viewHome(){
+  if(!jobsArr().length)return welcomeHTML();
+  const G=todayItems(),t=isoDay(),ev=calEvents(),c=stageCounts();
+  const total=jobsArr().length,inproc=c.screen+c.interviews+c.advanced,due=G.late.length+G.now.length;
+  const p=meta.profiles.find(x=>x.id===pid);
+  const dateLine=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  const q=QUOTES[quoteIdx()];
+  const kpi=[['#F1E8DA','jobs','סה"כ משרות',total],['#D4D7A8','today','לטיפול היום',due],['#B9C9DB','pulse','בתהליך',inproc],['#F2C5AE','cal','ראיונות מתוכננים',plannedInterviews()]];
+  const list=[...G.late,...G.now,...G.soon].filter(it=>it.x).slice(0,5);
+  const parts=distParts();
+  const feed=Object.entries(ev).filter(([d])=>d<=t).flatMap(([d,l])=>l.filter(e=>e.type==='done').map(e=>({d,e}))).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,4);
+  const fico={applied:'send',task:'taskadd',step:'pencil',event:'cal'};
+  const ftxt=e=>e.kind==='applied'?`הוגשה משרה ב־<bdi>${gname(e.j)}</bdi>`:`<bdi>${esc(e.text)}</bdi>${e.j?' · <bdi>'+gname(e.j)+'</bdi>':''}`;
+  const when=d=>d===t?'היום':d===isoDay(-1)?'אתמול':fmtShort(d);
+  return `<div class="phead"><div class="grow"><div class="meta" style="font-size:16px">${esc(dateLine)}</div><h1>${greet()}${p?', '+esc(p.name):''}</h1>
+      <div class="qrow"><button type="button" class="qpill" data-act="quote" title="משפט נוסף">${ic('spark')}<span id="qtext" dir="auto">${esc(q.t)}${q.a?` <small>· ${esc(q.a)}</small>`:''}</span></button></div></div>${art('hero','art-hero')}</div>
+    <div class="hgrid"><div class="hcol">
+      <div class="dash" style="margin-bottom:0">${kpi.map(([c0,i,l,n])=>`<div class="kpi" style="--c:${c0}"><b>${n}</b><span>${l}</span>${ic(i)}</div>`).join('')}</div>
+      <div class="card"><h3>לטיפול היום<span class="chip" style="margin-inline-start:auto;font-family:Assistant,Arial">${due} משימות</span></h3>
+        ${list.length?list.map(it=>`<div class="trow2"><button type="button" class="ck" data-act="tdone" data-id="${it.id}" data-t="${it.x.id}" aria-label="סימון משימה כבוצעה"></button><span class="tt" dir="auto">${esc(it.x.text)||'משימה ללא שם'}<small>${gname(it.j)}</small></span>${dchip(it.x.date)}</div>`).join(''):'<p class="meta" style="margin:6px 0 10px">אין משימות לטיפול. אפשר להוסיף משימה חדשה.</p>'}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap"><button type="button" class="link" data-act="nav" data-v="today">לכל המשימות ${ic('chevL')}</button><button type="button" class="btn dark" data-act="addtask">הוספת משימה ${ic('plus')}</button></div></div>
+    </div><div class="hcol">
+      <div class="card"><h3>התפלגות משרות</h3><div class="donutwrap">${donutSVG(parts,total)}<div class="legend2">${parts.map(x=>`<div><i style="background:${x.c}"></i>${x.t}<em>${x.n}</em></div>`).join('')}</div></div></div>
+      <div class="card"><h3>פעילות אחרונה</h3><div class="feed">${feed.length?feed.map(({d,e})=>`<div class="fi">${ic(fico[e.kind]||'cal').replace('class="i"','class="i ficon"')}<span class="ft">${ftxt(e)}</span><span class="fd">${when(d)}</span></div>`).join(''):'<p class="meta" style="margin:0">עוד אין פעילות להצגה.</p>'}</div>
+        <button type="button" class="link" data-act="nav" data-v="jobs" style="margin-top:8px">לכל המשרות ${ic('chevL')}</button></div>
+      <button type="button" class="btn dark wide" data-act="addjob" style="font-size:19px;padding:16px">הוספת משרה חדשה ${ic('plus')}</button>
+    </div></div>`;
+}
+function viewToday(){
+  if(!jobsArr().length)return welcomeHTML();
+  const t=isoDay(),G=todayItems(),jf=state.todayJob,rng=state.todayRange;
+  const ok=it=>!jf||it.id===jf;
+  const urgent=[...G.late,...G.now].filter(ok),reg=(rng==='today'?[]:G.soon).filter(ok),nod=G.plan.filter(ok);
+  const doneT=[];for(const [id,j] of jobsArr())for(const x of j.tasks)if(x.done&&x.doneDate===t&&(!jf||jf===id))doneT.push({id,j,x});
+  const nOpen=urgent.length+reg.length+nod.length,nDone=doneT.length,pct=nOpen+nDone?Math.round(nDone/(nOpen+nDone)*100):0;
+  const defs=[['urgent','דחופות',urgent,'#F0C9BA','alert'],['reg','רגילות',reg,'#C9D5E3','clock'],['nod','ללא תאריך',nod,'#DDE1CB','tag'],['done','הושלמו היום',doneT,'#E3DED2','check']];
+  const groups=defs.filter(d=>d[2].length).map(([k,tt,arr,col,ico])=>{
+    const open=!state.collapsed.has(k);
+    const gc=k==='urgent'?'var(--terra)':k==='reg'?'var(--blue)':k==='nod'?'#A9B596':'var(--green)';
+    return `<section class="grp" id="grp-${k}"><button type="button" class="ghead ${open?'':'shut'}" style="--c:${col}" data-act="grp" data-k="${k}" aria-expanded="${open}"><span class="gicon" style="--gc:${gc}">${ic(ico)}</span>${tt} (${arr.length})${ic('down')}</button>${open?`<div class="gbody">${arr.map(it=>taskRow(it,k)).join('')}</div>`:''}</section>`;
+  }).join('');
+  const focus=urgent.find(i=>i.x)||reg.find(i=>i.x);
+  const dlab=new Intl.DateTimeFormat('he-IL',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
+  const R=44,C=2*Math.PI*R,dash=(C*pct/100).toFixed(1);
+  const active=jobsArr().filter(([,j])=>!CLOSED.has(j.stage));
+  return `<div class="phead"><div class="grow"><h1><span class="hi">${ic('check')}</span>לטיפול היום</h1><p class="sub">כל המשימות שדורשות את תשומת הלב שלך היום, לפי דחיפות.</p></div><div class="acts2"><span class="chipbtn">${ic('cal')}היום, ${esc(dlab)}</span></div></div>
+    <div class="tgrid"><div>
+      <div class="tbar"><select data-act="trange" aria-label="הצגה"><option value="week" ${rng==='week'?'selected':''}>הצגה: 7 הימים הקרובים</option><option value="today" ${rng==='today'?'selected':''}>הצגה: להיום</option></select>
+        <select data-act="tjob" aria-label="סינון לפי משרה"><option value="">כל המשרות</option>${active.map(([id,j])=>`<option value="${id}" ${jf===id?'selected':''}>${esc(j.company)||'ללא שם חברה'}</option>`).join('')}</select>
+        <button type="button" class="btn" data-act="addtask" style="margin-inline-start:auto">הוספת משימה ${ic('plus')}</button></div>
+      ${groups||`<div class="card hero">${art('calm','art-mid')}<h1>אין כרגע מה להציג כאן</h1><p>כל המשרות נמצאות במסך "כל המשרות".</p><div class="acts"><button class="btn" type="button" data-act="addjob">הוספת משרה ${ic('plus')}</button></div></div>`}
+    </div><div style="display:grid;gap:16px">
+      <div class="sidecard" style="--c:#E1E2CC"><div class="bignum">${nOpen}</div><h3 style="margin:2px 0 0">משימות להיום</h3>
+        <div class="lg"><div><i style="background:var(--terra)"></i>דחופות<em>${urgent.length}</em></div><div><i style="background:var(--blue)"></i>רגילות<em>${reg.length}</em></div><div><i style="background:#CFC8B4"></i>ללא תאריך<em>${nod.length}</em></div></div></div>
+      <div class="sidecard" style="--c:#D3DCE7"><h3>התקדמות היום</h3><div class="donutwrap"><svg class="ring" viewBox="0 0 108 108" role="img" aria-label="${pct}% הושלמו"><circle cx="54" cy="54" r="${R}" fill="none" stroke="#B9C6D6" stroke-width="12"/><circle cx="54" cy="54" r="${R}" fill="none" stroke="#6E8470" stroke-width="12" stroke-linecap="round" stroke-dasharray="${dash} ${C.toFixed(1)}" transform="rotate(-90 54 54)"/><text x="54" y="62" font-size="24" fill="#27312B">${pct}%</text></svg>
+        <div class="lg" style="flex:1"><div><i style="background:var(--green)"></i>הושלמו<em>${nDone}</em></div><div><i style="background:#fff;border:2px solid #8C9A8A"></i>סה"כ להיום<em>${nOpen+nDone}</em></div></div></div></div>
+      <div class="sidecard" style="--c:#DDE0C8"><h3 style="display:flex;align-items:center;gap:8px">${ic('target')}משימת מיקוד</h3><p style="margin:0" dir="auto">${focus?`${esc(focus.x.text)||'משימה'} · ${gname(focus.j)}`:'אין משימה דחופה כרגע. אפשר להתקדם עם משרה אחת מהרשימה.'}</p></div>
+    </div></div>`;
+}
+function taskRow(it,k){
+  const {id,j,x}=it,isDone=k==='done';
+  if(!x)return `<div class="trow2"><span class="ck" style="opacity:.35"></span><span class="tt" dir="auto">עוד לא נקבעו משימות<small>${gname(j)} · ${stageOf(j.stage).t}</small></span><button class="btn2" type="button" data-act="openjob" data-id="${id}">קביעת משימה</button></div>`;
+  const mopen=state.rowMenu==='t:'+x.id;
+  return `<div class="trow2 ${isDone?'done':''}"><button type="button" class="ck ${isDone?'on':''}" data-act="${isDone?'tundo':'tdone'}" data-id="${id}" data-t="${x.id}" aria-label="${isDone?'ביטול סימון':'סימון משימה כבוצעה'}">${isDone?ic('check'):''}</button>
+    <span class="tt" dir="auto">${esc(x.text)||'משימה ללא שם'}</span>${isDone?'':dchip(x.date)}<span class="chip job">${gname(j)}</span>
+    <span class="menuhost"><button type="button" class="dots" data-act="tmenu" data-t="${x.id}" aria-label="אפשרויות למשימה">${ic('dots')}</button>${mopen?`<div class="rmenu"><button type="button" data-act="tlater" data-id="${id}" data-t="${x.id}">${ic('clock')}דחייה ל־3 ימים</button><button type="button" data-act="openjob" data-id="${id}">${ic('ext')}פתיחת המשרה</button></div>`:''}</span></div>`;
+}
+const openCount=j=>j.tasks.filter(x=>!x.done).length;
+function jobFilters(){
+  const q=state.q.trim().toLowerCase();
+  return jobsArr().filter(([,j])=>{
+    if(state.fStage){if(j.stage!==state.fStage)return false}else if(!data.prefs.showClosed&&CLOSED.has(j.stage))return false;
+    if(state.fCv&&j.cv!==state.fCv)return false;
+    if(q&&![j.company,j.role,j.notes,j.description,j.contact,...j.tasks.map(t=>t.text)].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+function sorted(){
+  const arr=jobFilters(),idx=k=>STAGES.findIndex(s=>s.k===k),s=state.sort,cvk=Object.keys(CV);
+  const cmp={company:(a,b)=>(a.company||'').localeCompare(b.company||'','he'),stage:(a,b)=>idx(a.stage)-idx(b.stage),applied:(a,b)=>(a.applied||'').localeCompare(b.applied||''),cv:(a,b)=>cvk.indexOf(a.cv)-cvk.indexOf(b.cv),tasks:(a,b)=>openCount(a)-openCount(b)};
+  if(s&&cmp[s.k])return arr.sort(([,a],[,b])=>cmp[s.k](a,b)*s.dir);
+  return arr.sort(([,a],[,b])=>{const ca=CLOSED.has(a.stage),cb=CLOSED.has(b.stage);if(ca!==cb)return ca?1:-1;if(idx(a.stage)!==idx(b.stage))return idx(b.stage)-idx(a.stage);return b.updated-a.updated});
+}
+function inlineHTML(id,j){
+  const open=j.tasks.filter(x=>!x.done),done=j.tasks.length-open.length,t=isoDay();
+  const tl=open.slice(0,4).map(x=>`<div class="task" data-t="${x.id}"><input type="checkbox" data-act="tcheck" aria-label="סימון משימה כבוצעה"><span class="tx" dir="auto">${esc(x.text)||'משימה ללא שם'}</span><span class="meta">${x.date?(x.date<t?'<b style="color:var(--warn)">באיחור</b> ':'')+fmt(x.date):'ללא תאריך'}</span></div>`).join('');
+  return `<div class="jx"><div class="box"><h4>עדכון מהיר</h4><div class="fgrid">
+      <label class="f">שלב<select data-f="stage">${STAGES.map(x=>`<option value="${x.k}" ${x.k===j.stage?'selected':''}>${x.t}</option>`).join('')}</select></label>
+      <label class="f">סינון קו"ח<select data-f="cv">${Object.entries(CV).map(([k,v])=>`<option value="${k}" ${k===j.cv?'selected':''}>${v}</option>`).join('')}</select></label>
+      <label class="f">תאריך הגשה<input type="date" data-f="applied" value="${esc(j.applied)}"></label>
+      <label class="f">ערוץ הגשה<select data-f="channel"><option value="">—</option>${CHANNELS.map(c=>`<option ${c===j.channel?'selected':''}>${c}</option>`).join('')}</select></label></div></div>
+    <div class="box"><h4>משימות לביצוע${done?` <span class="meta">(${done} בוצעו)</span>`:''}</h4>${tl||'<p class="meta" style="margin:0 0 6px">אין משימות פתוחות.</p>'}${open.length>4?`<p class="meta" style="margin:4px 0">ועוד ${open.length-4} משימות</p>`:''}
+      <div class="acts" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn2 green" data-act="openjob" data-id="${id}">פתיחה מלאה ${ic('ext')}</button></div></div></div>`;
+}
+function sortBtn(k,t){return `<button type="button" data-act="sort" data-k="${k}" aria-label="מיון לפי ${t}">${t}${ic('sort')}</button>`}
+function viewJobs(){
+  if(!jobsArr().length)return welcomeHTML();
+  const c=stageCounts(),all=jobsArr().length,closed=c.rejected+c.withdrew,active=all-closed;
+  const kpi=[['#D8DBBE','jobs','משרות פעילות',active],['#C9D5E3','cal','בראיונות',c.screen+c.interviews+c.advanced],['#F2D5C5','clock','ממתינים לתשובה',c.applied],['#E6E0D6','today','תהליכים סגורים',closed]];
+  const list=sorted();
+  const rows=list.map(([id,j])=>{
+    const s=stageOf(j.stage),isOpen=state.expanded.has(id),n=openCount(j);
+    const when=j.applied?fmt(j.applied):(j.stage==='prep'||j.stage==='lead'?'<span class="meta">טרם הוגש</span>':`<span class="warnchip">${ic('warn')}ללא תאריך</span>`);
+    return `<div class="jwrap ${CLOSED.has(j.stage)?'closed':''} ${isOpen?'isopen':''}" data-jid="${id}"><button type="button" class="jrow" data-act="toggle" data-id="${id}" aria-expanded="${isOpen}">
+      <span class="caret">${ic('back')}</span>
+      <span class="jco"><span class="av" style="--c:${avColor(j.company)}">${esc(initial(j.company))}</span><span class="nm"><b dir="auto">${gname(j)}</b><small dir="auto">${esc(j.role)||'תפקיד לא צוין'}</small></span></span>
+      <span class="jst"><span class="pill" style="--c:var(--s-${s.k})">${s.t}</span></span>
+      <span class="jdt">${when}</span>
+      <span class="jcvf"><span class="pill ${j.cv}">${CV[j.cv]||CV.pending}</span></span>
+      <span class="jtc tcnt ${n?'':'zero'}">${n?ic('today')+(n===1?'משימה אחת':n+' משימות'):'—'}</span><span class="jmn"></span></button>
+      <button type="button" class="dots" data-act="jmenu" data-id="${id}" aria-label="אפשרויות למשרה" style="position:absolute;inset-inline-end:14px;top:14px">${ic('dots')}</button>
+      ${state.rowMenu==='j:'+id?`<div class="rmenu"><button type="button" data-act="openjob" data-id="${id}">${ic('ext')}פתיחה מלאה</button><button type="button" data-act="jdel" data-id="${id}" style="color:var(--warn)">${ic('trash')}מחיקת המשרה</button></div>`:''}
+      ${isOpen?inlineHTML(id,j):''}</div>`;
+  }).join('');
+  const cards=list.map(([id,j])=>{const s=stageOf(j.stage),n=openCount(j);
+    return `<button type="button" class="jcard" data-act="openjob" data-id="${id}"><span class="jco"><span class="av" style="--c:${avColor(j.company)}">${esc(initial(j.company))}</span><span class="nm"><b dir="auto">${gname(j)}</b><small dir="auto">${esc(j.role)||'תפקיד לא צוין'}</small></span></span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill" style="--c:var(--s-${s.k})">${s.t}</span><span class="pill ${j.cv}">${CV[j.cv]}</span></span>
+      <span class="meta">${j.applied?'הוגשה ב־'+fmt(j.applied):'טרם הוגשה'} · ${n?(n===1?'משימה אחת':n+' משימות'):'אין משימות'}</span></button>`}).join('');
+  const body=!list.length?'<div class="empty">אין משרות שמתאימות לסינון.</div>':state.jobsView==='grid'?`<div class="jgrid">${cards}</div>`:`<div class="thead"><span></span>${sortBtn('company','חברה ותפקיד')}${sortBtn('stage','שלב נוכחי')}${sortBtn('applied','תאריך הגשה')}${sortBtn('cv','סינון קו"ח')}${sortBtn('tasks','משימות פתוחות')}<span></span></div>${rows}`;
+  return `<div class="phead"><div class="grow"><h1>כל המשרות</h1><p class="sub">ניהול ומעקב אחרי כל המשרות שפתחת בתהליך.</p></div>
+      <button class="btn" type="button" data-act="addjob">הוספת משרה ${ic('plus')}</button>${art('hero','art-hero')}</div>
+    <div class="dash">${kpi.map(([c0,i,l,n])=>`<div class="kpi" style="--c:${c0}"><b>${n}</b><span>${l}</span>${ic(i)}</div>`).join('')}</div>
+    <div class="filters"><div class="search">${ic('search')}<input id="q" type="search" value="${esc(state.q)}" placeholder="חיפוש לפי חברה, תפקיד או מילת מפתח…" aria-label="חיפוש"></div>
+      <select data-act="fstage" aria-label="סינון לפי שלב"><option value="">כל השלבים</option>${STAGES.map(s=>`<option value="${s.k}" ${state.fStage===s.k?'selected':''}>${s.t}</option>`).join('')}</select>
+      <select data-act="fcv" aria-label="סינון לפי תוצאת סינון קורות חיים"><option value="">כל תוצאות סינון קו"ח</option>${Object.entries(CV).map(([k,v])=>`<option value="${k}" ${state.fCv===k?'selected':''}>${v}</option>`).join('')}</select>
+      <div class="vt" role="group" aria-label="תצוגה"><button type="button" data-act="jview" data-k="list" aria-pressed="${state.jobsView!=='grid'}" aria-label="תצוגת רשימה">${ic('menu')}</button><button type="button" data-act="jview" data-k="grid" aria-pressed="${state.jobsView==='grid'}" aria-label="תצוגת כרטיסים">${ic('grid')}</button></div></div>
+    ${body}`;
+}
+function fileHTML(j){
   const f=j.cvFile;
-  return `<div class="cvfile"><h4>${ic('doc')}קו"ח שנשלחו למשרה</h4>
-    ${f?`<bdi class="name">${esc(f.name)}</bdi>`:'<span class="meta name">עוד לא צורף קובץ.</span>'}
-    <div class="acts">${f?`<button type="button" class="btn-ghost" data-cvget>${ic('download')}הורדה</button>`:''}
-      <label class="btn-ghost btn-outline">${f?'החלפת קובץ':'העלאת קובץ'}<input type="file" accept=".pdf,.docx" data-cvup></label>
-      ${f?'<button type="button" class="del" data-cvdel>הסרה</button>':''}</div>
+  return `<div class="cvfile"><b class="name" dir="auto">${f?esc(f.name):'<span class="meta">עוד לא צורף קובץ.</span>'}</b>
+    <div class="acts">${f?`<button type="button" class="btn2" data-act="cvget">${ic('down2')}הורדה</button>`:''}
+    <label class="btn2 green fileup">${f?'החלפת קובץ':'העלאת קובץ'}<input type="file" accept=".pdf,.docx" data-act="cvup"></label>
+    ${f?'<button type="button" class="btn2 red" data-act="cvdel">הסרה</button>':''}</div>
     <span class="msg" role="status">PDF או DOCX, עד 5MB. נשמר בדפדפן הזה בלבד.</span></div>`;
 }
-function cvMsg(id,t){const el=document.querySelector(`.job[data-id="${id}"] .cvfile .msg`);if(el)el.textContent=t}
-async function attachCV(id,file){
-  if(!/\.(pdf|docx)$/i.test(file.name))return cvMsg(id,'אפשר להעלות רק PDF או DOCX.');
-  if(!file.size||file.size>MAX_CV)return cvMsg(id,'הקובץ ריק או גדול מ-5MB.');
-  try{
-    const data=await file.arrayBuffer();
-    await fileOp('readwrite',st=>st.put(data,id));
-  }catch(e){return cvMsg(id,'לא הצלחתי לשמור את הקובץ בדפדפן הזה.')}
-  if(!jobs[id]){removeCVData(id);return}
-  jobs[id].cvFile={name:file.name,size:file.size};touch(id);render();cvMsg(id,'הקובץ צורף.');
+const crumbText=j=>`${j.role?'משרת '+j.role:'משרה'}${j.company?' ב־'+j.company:''}`;
+const longDate=d=>new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'short',year:'numeric'}).format(new Date(d+'T00:00:00'));
+function viewJob(){
+  const j=data.jobs[state.jobId];if(!j)return viewJobs();
+  const s=stageOf(j.stage),tab=state.tab,t=isoDay();
+  const tabs=[['details','פרטי המשרה','doc'],['notes','הערות','note'],['files','קבצים מצורפים','clip'],['timeline','ציר התהליך','tree']];
+  const hcard=(title,ico,color,inner,extra='')=>`<div class="card hd"><div class="chead" style="--hc:${color}">${ic(ico)}<span class="grow">${title}</span>${extra}</div><div class="cbody">${inner}</div></div>`;
+  let body='';
+  if(tab==='details'){
+    const steps=j.steps.slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')).slice(-5);
+    body=`<div class="dgrid"><div class="col">
+      ${hcard('פרטי המשרה','jobs','#EFE3D3',`<div class="fgrid three" id="jdetails">
+        <label class="f">חברה<input dir="auto" data-f="company" value="${esc(j.company)}"></label>
+        <label class="f">תפקיד<input dir="auto" data-f="role" value="${esc(j.role)}"></label>
+        <label class="f">תאריך הגשה<input type="date" data-f="applied" value="${esc(j.applied)}"></label>
+        <label class="f">סינון קו"ח<select data-f="cv">${Object.entries(CV).map(([k,v])=>`<option value="${k}" ${k===j.cv?'selected':''}>${v}</option>`).join('')}</select></label>
+        <label class="f">ערוץ הגשה<select data-f="channel"><option value="">—</option>${CHANNELS.map(c=>`<option ${c===j.channel?'selected':''}>${c}</option>`).join('')}</select></label>
+        <label class="f">איש קשר<input dir="auto" data-f="contact" placeholder="שם, תפקיד" value="${esc(j.contact)}"></label>
+        <label class="f w2">קישור למשרה<input type="url" data-f="url" placeholder="https://" value="${esc(j.url)}"></label></div>`)}
+      ${hcard('תיאור המשרה','doc','#DEE1CD',`<textarea dir="auto" data-f="description" aria-label="תיאור המשרה" placeholder="אפשר להדביק כאן את תיאור המשרה">${esc(j.description)}</textarea>`)}
+      ${hcard('הערות אישיות','pencil','#F1DFCB',`<textarea dir="auto" data-f="notes" aria-label="הערות אישיות" placeholder="מחשבות, שאלות לראיון, פרטים שחשוב לזכור">${esc(j.notes)}</textarea>`)}
+    </div><div class="col">
+      ${hcard('משימות למשרה זו','today','#F4D3C1',`${j.tasks.length?j.tasks.map(x=>`<div class="task ${x.done?'done':''}" data-t="${x.id}"><input type="checkbox" data-act="tcheck" ${x.done?'checked':''} aria-label="סימון משימה כבוצעה"><input type="text" dir="auto" data-tf="text" value="${esc(x.text)}" placeholder="מה צריך לעשות?" aria-label="שם המשימה"><input type="date" data-tf="date" value="${esc(x.date)}" aria-label="עד מתי"><button type="button" class="x" data-act="tdel" aria-label="מחיקת משימה">×</button></div>`).join(''):'<p class="meta" style="margin-top:0">עוד לא נקבעו משימות לביצוע.</p>'}<button type="button" class="link" data-act="nav" data-v="today">לכל המשימות ${ic('chevL')}</button>`,`<button type="button" class="btn" data-act="tadd" style="padding:7px 14px;font-size:15px">הוספת משימה ${ic('plus')}</button>`)}
+      ${hcard('ציר התהליך','tree','#F4D3C1',`${steps.length?`<div class="tl2">${steps.map(st=>{const fut=st.date&&st.date>t;return `<div class="s ${fut?'future':''}"><span class="dot ${fut?'future':''}"></span><b dir="auto">${esc(st.text)||'שלב בתהליך'}${fut&&!/צפוי/.test(st.text)?' (צפוי)':''}</b><span class="d">${st.date?longDate(st.date):''}</span></div>`}).join('')}</div>`:'<p class="meta" style="margin-top:0">עוד לא נרשמו שלבים.</p>'}<button type="button" class="link" data-act="tab" data-k="timeline" style="margin-top:6px">לציר המלא ${ic('chevL')}</button>`)}
+    </div></div>`;
+  }else if(tab==='notes'){
+    body=hcard('הערות אישיות','pencil','#F1DFCB',`<textarea dir="auto" style="min-height:240px" data-f="notes" aria-label="הערות אישיות">${esc(j.notes)}</textarea>`);
+  }else if(tab==='files'){
+    body=`<div style="max-width:560px">${hcard('קו"ח שנשלחו למשרה','clip','#EFE3D3',fileHTML(j))}</div>`;
+  }else{
+    const steps=j.steps.map((st,i)=>({st,i})).sort((a,b)=>(a.st.date||'9999').localeCompare(b.st.date||'9999'));
+    body=`<div style="max-width:620px">${hcard('ציר התהליך','tree','#F4D3C1',`<div class="tl">${steps.length?steps.map(({st,i})=>{const fut=st.date&&st.date>t;
+      return `<div class="tstep" data-i="${i}"><span class="dot ${fut?'future':''}">${fut?'':ic('check')}</span><div class="sbody"><input type="date" data-sf="date" value="${esc(st.date)}" aria-label="תאריך השלב">${fut?'<span class="meta">צפוי</span>':''}<input type="text" dir="auto" data-sf="text" value="${esc(st.text)}" placeholder="מה קרה בשלב הזה?" aria-label="תיאור השלב"></div><button type="button" class="x" data-act="sdel" aria-label="מחיקת שלב">×</button></div>`}).join(''):'<p class="meta">עוד לא נרשמו שלבים.</p>'}</div>
+      <button type="button" class="btn2" data-act="sadd" style="margin-top:14px">הוספת שלב ${ic('plus')}</button>`)}</div>`;
+  }
+  return `<nav class="crumbs" aria-label="מיקום"><button type="button" data-act="nav" data-v="jobs">כל המשרות</button>${ic('chevL')}<span id="jcrumb" dir="auto">${esc(crumbText(j))}</span></nav>
+    <div class="jhead"><span class="av big" style="--c:${avColor(j.company)}">${esc(initial(j.company))}</span>
+      <div class="grow"><h1><span id="jtitle" dir="auto">${gname(j)}</span>${j.role?'<span class="sepbar">|</span><span id="jrole" dir="auto">'+esc(j.role)+'</span>':'<span id="jrole"></span>'}</h1>
+        <div class="jmeta">${safeUrl(j.url)?`<a class="link m" href="${esc(j.url)}" target="_blank" rel="noopener">קישור למשרה ${ic('ext')}</a>`:''}
+          <span class="m">${ic('cal')}${j.applied?'הוגשה ב־'+esc(longDate(j.applied)):'טרם הוגשה'}</span>
+          <select class="stagesel" data-f="stage" aria-label="שלב נוכחי" style="--c:var(--s-${s.k})">${STAGES.map(x=>`<option value="${x.k}" ${x.k===j.stage?'selected':''}>שלב נוכחי: ${x.t}</option>`).join('')}</select></div></div>
+      <div class="jtools"><button type="button" class="iconbtn" data-act="focusdetails" aria-label="עריכת פרטי המשרה">${ic('pencil')}</button><button type="button" class="iconbtn red" data-act="deljob" aria-label="מחיקת המשרה">${ic('trash')}</button></div></div>
+    <div class="tabs" role="tablist">${tabs.map(([k,tt,i])=>`<button type="button" role="tab" data-act="tab" data-k="${k}" aria-selected="${tab===k}">${ic(i)}${tt}</button>`).join('')}</div>${body}`;
 }
-function removeCVData(id){return fileOp('readwrite',st=>st.delete(id)).catch(()=>{})}
-async function getCV(id){
-  const f=jobs[id]&&jobs[id].cvFile;if(!f)return;
-  let data;
-  try{data=await fileOp('readonly',st=>st.get(id))}catch(e){data=null}
-  if(!data)return cvMsg(id,'הקובץ לא נמצא בדפדפן. אפשר להעלות אותו שוב.');
-  if(downloadsNs){
-    try{await downloadsNs.save({filename:f.name,data:new Blob([data])})}
-    catch(e){if(!e||e.code!=='declined')cvMsg(id,'ההורדה לא הצליחה. נסי שוב.')}
-  }else if(!window.claude){
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  }else cvMsg(id,'ההורדה לא זמינה בתצוגה הזו.');
+function evTime(e){return e.time||'99:99'}
+function viewCalendar(){
+  const y=state.calY,m=state.calM,ev=calEvents(),t=isoDay();
+  const first=new Date(y,m,1),start=first.getDay(),dim=new Date(y,m+1,0).getDate(),total=Math.ceil((start+dim)/7)*7;
+  const label=new Intl.DateTimeFormat('he-IL',{month:'long',year:'numeric'}).format(first);
+  const keyOf=dt=>`${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+  const cls=e=>e.kind==='open'?(e.type==='late'?'k-late':'k-task'):e.kind==='task'?'k-done':e.kind==='applied'?'k-applied':'';
+  const chip=e=>`<span class="ce ${cls(e)}"><b dir="auto">${e.time?esc(e.time)+' ':''}${esc(e.text)}</b>${e.j?`<small>${gname(e.j)}</small>`:''}</span>`;
+  const dayNames=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  let cells='';
+  for(let i=0;i<total;i++){
+    const dt=new Date(y,m,1-start+i),key=keyOf(dt),out=dt.getMonth()!==m;
+    const list=(ev[key]||[]).slice().sort((a,b)=>evTime(a).localeCompare(evTime(b)));
+    cells+=`<button type="button" class="cell ${out?'out':''} ${key===t?'today':''} ${key===state.calSel?'sel':''}" data-act="calday" data-d="${key}" aria-label="${dt.getDate()} ב${esc(new Intl.DateTimeFormat('he-IL',{month:'long'}).format(dt))}${list.length?', '+list.length+' פריטים':''}"><span class="n">${dt.getDate()}</span><span class="chips">${list.slice(0,2).map(chip).join('')}${list.length>2?`<span class="more">+${list.length-2} נוספים</span>`:''}</span><span class="dd">${list.slice(0,3).map(()=>'<i></i>').join('')}</span></button>`;
+  }
+  const sel=state.calSel,list=(ev[sel]||[]).slice().sort((a,b)=>evTime(a).localeCompare(evTime(b)));
+  const selLabel=new Intl.DateTimeFormat('he-IL',{weekday:'short',day:'numeric',month:'short'}).format(new Date(sel+'T00:00:00'));
+  const item=e=>{
+    const canDone=e.kind==='open',isDone=e.type==='done'&&(e.kind==='task'||e.kind==='applied');
+    const lead=e.time?`<span class="timechip">${esc(e.time)}</span>`:canDone?`<button type="button" class="ck" data-act="tdone" data-id="${e.id}" data-t="${e.x.id}" aria-label="סימון משימה כבוצעה"></button>`:`<span class="ck ${isDone?'on':''}" style="${isDone?'':'opacity:.35'}">${isDone?ic('check'):''}</span>`;
+    return `<div class="trow2 ${isDone?'done':''}">${lead}<span class="tt" dir="auto">${esc(e.text)}${e.j?`<small>${e.kind==='applied'?'':'ב־'}${gname(e.j)}${e.type==='late'?' · באיחור':''}</small>`:''}</span>${e.kind==='event'?`<button type="button" class="x" data-act="evdel" data-e="${e.ev.id}" aria-label="מחיקת האירוע">×</button>`:e.j?`<button type="button" class="dots" data-act="openjob" data-id="${e.id}" aria-label="פתיחת המשרה">${ic('ext')}</button>`:''}</div>`;
+  };
+  const mini=(()=>{let g=DAYSHORT.map(d=>`<span>${d}</span>`).join('');for(let i=0;i<start;i++)g+='<span></span>';
+    for(let d=1;d<=dim;d++){const key=`${y}-${pad(m+1)}-${pad(d)}`;g+=`<button type="button" class="${key===t?'today':''} ${key===sel?'sel':''}" data-act="calday" data-d="${key}" aria-label="${d} ב${esc(label)}">${d}</button>`}
+    return `<div class="mini"><div class="mh"><button type="button" class="dots" data-act="calprev" aria-label="חודש קודם">${ic('back')}</button>${esc(label)}<button type="button" class="dots" data-act="calnext" aria-label="חודש הבא">${ic('chevL')}</button></div><div class="mg">${g}</div></div>`})();
+  return `<div class="phead"><div class="grow"><h1><span class="hi" style="background:none;color:var(--ink);transform:none">${ic('cal').replace('class="i"','class="i" style="width:40px;height:40px"')}</span>יומן</h1><p class="sub">מה נעשה ומה מתוכנן בחיפוש העבודה שלך.</p></div><div class="acts2"><button class="btn" type="button" data-act="evadd">הוספת אירוע ${ic('plus')}</button></div></div>
+    <div class="calwrap"><div>
+      <div class="calbar"><button type="button" class="chipbtn" data-act="caltoday">היום</button><div class="navs"><button type="button" class="iconbtn" data-act="calprev" aria-label="חודש קודם">${ic('back')}</button><b>${esc(label)}</b><button type="button" class="iconbtn" data-act="calnext" aria-label="חודש הבא">${ic('chevL')}</button></div></div>
+      <div class="calgrid">${dayNames.map(d=>`<div class="h"><span class="hfull">${d}</span><span class="hshort">${DAYSHORT[dayNames.indexOf(d)]}</span></div>`).join('')}${cells}</div>
+    </div><div class="dpanel"><div><div class="head"><i></i>${sel===t?'היום, ':''}${esc(selLabel)}</div><div class="list">${list.length?list.map(item).join(''):'<p class="meta" style="margin:12px 0">אין פריטים ביום הזה.</p>'}
+        <button type="button" class="link" data-act="evadd" style="margin-top:4px">הוספת אירוע ליום הזה ${ic('plus')}</button><button type="button" class="link" data-act="nav" data-v="today">לכל המשימות להיום ${ic('chevL')}</button></div></div>${mini}</div></div>`;
+}
+function viewSettings(){
+  const p=meta.profiles.find(x=>x.id===pid),pc=p?profileCounts(p.id):{n:0,a:0};
+  const lb=meta.lastBackup?new Intl.DateTimeFormat('he-IL',{dateStyle:'medium'}).format(new Date(meta.lastBackup)):'אין גיבוי עדיין';
+  const all=jobsArr().map(e=>e[1]),nTasks=all.reduce((n,j)=>n+j.tasks.length,0),nSteps=all.reduce((n,j)=>n+j.steps.length,0);
+  return `<div class="phead"><div class="grow"><h1>הגדרות וגיבוי</h1><p class="sub">ניהול ההעדפות, הפרופיל הנוכחי והנתונים שלך.</p></div></div>
+    <div class="sgrid"><div class="col">
+      <div class="card sand"><h3>העדפות</h3><div class="sflex">${art('lamp','art-mid')}<div class="grow">
+        <div class="prefrow"><span class="tx"><b>הצגת תהליכים סגורים</b><small>הצגת משרות שהתהליך שלהן הסתיים</small></span><label class="sw"><input type="checkbox" data-act="pref" data-k="showClosed" ${data.prefs.showClosed?'checked':''} aria-label="הצגת תהליכים סגורים"><i></i></label></div>
+        <div class="prefrow"><span class="tx"><b>פתיחת משרה חדשה לעריכה מיד אחרי יצירתה</b><small>מעבר אוטומטי למסך המשרה לאחר ההוספה</small></span><label class="sw"><input type="checkbox" data-act="pref" data-k="autoOpen" ${data.prefs.autoOpen?'checked':''} aria-label="פתיחת משרה חדשה מיד"><i></i></label></div></div></div></div>
+      <div class="card"><h3>גיבוי ושחזור</h3><p class="meta" style="margin:0 0 12px;font-size:15px">הנתונים נשמרים בדפדפן הזה בלבד. מומלץ לבצע גיבוי באופן קבוע ולשמור את הקובץ במקום בטוח במחשב שלך. הגיבוי כולל את כל הפרופילים, המשרות, ההעדפות וקבצי הקו"ח (עד 5MB לקובץ).</p>
+        <div class="sflex">${art('folder','art-small')}<div class="grow">
+          <button type="button" class="bigbtn fill" data-act="export">${ic('down2')}<span class="tx"><b>גיבוי נתונים</b><small>יצירת קובץ עם כל הפרופילים, המשרות והמשימות</small></span></button>
+          <label class="bigbtn fileup"><span style="display:contents">${ic('up2')}<span class="tx"><b>שחזור נתונים</b><small>טעינת קובץ גיבוי והוספת הפרופילים שבו</small></span></span><input type="file" accept=".json,application/json" data-act="import"></label></div></div>
+        <span class="msg" role="status" id="bmsg">${esc(state.msg)}</span>
+        <div class="infobox" style="margin-top:8px">${ic('info')}<span><b>חשוב לדעת</b><br>השחזור מוסיף את הפרופילים מהקובץ ולא מוחק פרופילים קיימים. גיבוי אחרון: ${esc(lb)}</span></div></div>
+    </div><div class="col">
+      <div class="card"><h3>הפרופיל הנוכחי</h3><div class="pfbox"><span class="pi">${ic(p?p.icon:'brief')}</span><div><b dir="auto">${esc(p?p.name:'')}</b><div class="meta">${pc.n} משרות · ${pc.a} פעילות</div></div></div>
+        <button type="button" class="btn2 wide" data-act="pedit" data-id="${pid}">עריכת הפרופיל ${ic('pencil')}</button>
+        <button type="button" class="lnkrow" data-act="nav" data-v="profiles" style="margin-top:10px">${ic('user')}מעבר לפרופיל אחר</button>
+        <button type="button" class="lnkrow" data-act="pnew">${ic('plus')}יצירת פרופיל חדש</button></div>
+      <div class="card blue"><h3>נתוני האפליקציה</h3>
+        <div class="statline">${ic('jobs')}סה"כ משרות<b>${all.length}</b></div><div class="statline">${ic('today')}סה"כ משימות<b>${nTasks}</b></div><div class="statline">${ic('pulse')}שלבים בתהליכים<b>${nSteps}</b></div></div>
+      <div class="card" style="border-color:var(--warn)"><h3>${ic('trash')}מחיקת נתונים</h3><p class="meta" style="margin:0 0 10px">מוחק את כל הנתונים של הפרופיל הפעיל, כולל הקבצים. אי אפשר לבטל.</p><button class="btn2 red" type="button" data-act="wipe">מחיקת כל נתוני הפרופיל</button></div>
+    </div></div>`;
 }
 
-/* ---------- demo data (fictional) ---------- */
+function modalHTML(){
+  if(!state.modal)return '';
+  const active=jobsArr().filter(([,j])=>!CLOSED.has(j.stage));
+  const jopts=active.map(([id,j])=>`<option value="${id}">${esc(j.company)||'ללא שם חברה'}${j.role?' · '+esc(j.role):''}</option>`).join('');
+  if(state.modal==='addjob')return `<div class="scrim" data-act="mclose"><div class="modal" role="dialog" aria-modal="true" aria-label="הוספת משרה"><h2>הוספת משרה</h2><div class="fgrid">
+    <label class="f">חברה<input id="mc" dir="auto" autocomplete="off"></label><label class="f">תפקיד<input id="mr" dir="auto" autocomplete="off"></label>
+    <label class="f">שלב<select id="ms">${STAGES.map(s=>`<option value="${s.k}">${s.t}</option>`).join('')}</select></label><label class="f">תאריך הגשה<input id="md" type="date"></label></div>
+    <div class="err" role="alert" id="merr"></div>
+    <div class="acts"><button class="btn" type="button" data-act="msave">הוספה</button><button class="btn2" type="button" data-act="mclose">ביטול</button></div></div></div>`;
+  if(state.modal==='addtask')return `<div class="scrim" data-act="mclose"><div class="modal" role="dialog" aria-modal="true" aria-label="הוספת משימה"><h2>הוספת משימה</h2><div class="fgrid">
+    <label class="f w2">משרה<select id="tj">${jopts}</select></label>
+    <label class="f w2">מה צריך לעשות?<input id="tt" dir="auto" autocomplete="off"></label>
+    <label class="f w2">עד מתי<input id="td" type="date" value="${isoDay()}"></label></div>
+    <div class="err" role="alert" id="terr"></div>
+    <div class="acts"><button class="btn" type="button" data-act="tsave">הוספה</button><button class="btn2" type="button" data-act="mclose">ביטול</button></div></div></div>`;
+  if(state.modal==='addevent')return `<div class="scrim" data-act="mclose"><div class="modal" role="dialog" aria-modal="true" aria-label="הוספת אירוע ליומן"><h2>הוספת אירוע ליומן</h2><div class="fgrid">
+    <label class="f w2">מה קורה?<input id="et" dir="auto" autocomplete="off" placeholder="למשל: ראיון ראשון"></label>
+    <label class="f w2">שייך למשרה (לא חובה)<select id="ej"><option value="">ללא משרה</option>${jopts}</select></label>
+    <label class="f">תאריך<input id="ed" type="date" value="${esc(state.calSel)}"></label><label class="f">שעה (לא חובה)<input id="etm" type="time"></label></div>
+    <div class="err" role="alert" id="eerr"></div>
+    <div class="acts"><button class="btn" type="button" data-act="evsave">הוספה</button><button class="btn2" type="button" data-act="mclose">ביטול</button></div></div></div>`;
+  return '';
+}
+function render(){
+  const app=$('#app');
+  let body;
+  switch(state.view){
+    case 'home':body=viewHome();break;case 'today':body=viewToday();break;case 'jobs':body=viewJobs();break;case 'job':body=viewJob();break;case 'calendar':body=viewCalendar();break;
+    case 'settings':body=viewSettings();break;case 'pfform':body=viewPfForm(false);break;case 'pin':body=viewPin();break;default:body=viewProfiles();
+  }
+  const showSide=pid!==null&&state.view!=='pin';
+  const brand=`<div class="brand">${MARK}<span>מסע הקריירה שלי<small>מעקב משרות</small></span></div>`;
+  app.innerHTML=showSide
+    ?`<header class="topbar">${brand}<button type="button" data-act="drawer" aria-label="תפריט">${ic('menu')}</button></header><div class="shell"><main class="main" id="main">${body}</main>${sideHTML()}</div>${state.drawer?'<div class="scrim" style="z-index:25;background:rgba(0,0,0,.25)" data-act="drawer"></div>':''}${modalHTML()}`
+    :`<div class="shell noside"><main class="main center"><div class="brandbar">${brand}</div>${body}</main></div>${modalHTML()}`;
+  if(state.view==='pin'){const f=app.querySelector('[data-pin="0"]');if(f)f.focus()}
+  if(state.modal==='addjob'){const f=$('#mc');if(f)f.focus()}
+  if(state.modal==='addtask'){const f=$('#tt');if(f)f.focus()}
+  if(state.modal==='addevent'){const f=$('#et');if(f)f.focus()}
+  if(state.focus){const f=app.querySelector(state.focus);state.focus=null;if(f)f.focus()}
+}
+
+/* ================= profile logic ================= */
+function enterProfile(id,view){
+  flush();loadProfile(id);meta.last=id;saveMeta();
+  try{sessionStorage.setItem('jt2-active',id)}catch(e){}
+  Object.assign(state,{view:view||'home',jobId:null,tab:'details',filter:null,q:'',drawer:false,menu:null,pinErr:'',forgot:false});
+  render();
+}
+function leaveProfile(){flush();pid=null;data=null;try{sessionStorage.removeItem('jt2-active')}catch(e){}}
+async function deleteProfile(id){
+  meta.profiles=meta.profiles.filter(p=>p.id!==id);if(meta.last===id)meta.last=null;LS.del(pkey(id));saveMeta();await delProfileFiles(id);
+  if(pid===id)leaveProfile();
+  Object.assign(state,{view:'profiles',menu:null,selPid:null,pinFor:null,forgot:false,pinErr:''});render();
+}
+function requirePin(p,next){
+  if(!p.pinHash){runNext(next);return}
+  Object.assign(state,{view:'pin',pinFor:p.id,pinNext:next,pinErr:'',forgot:false,menu:null});render();
+}
+function runNext(n){
+  if(!n)return;
+  if(n.act==='enter')enterProfile(n.id);
+  else if(n.act==='edit'){state.editPid=n.id;const p=meta.profiles.find(x=>x.id===n.id);state.pfIcon=p?p.icon:'brief';state.pfErr='';state.view='pfform';render()}
+  else if(n.act==='delete')deleteProfile(n.id);
+}
+async function checkPin(){
+  const p=meta.profiles.find(x=>x.id===state.pinFor);if(!p)return;
+  const vals=[...document.querySelectorAll('[data-pin]')].map(i=>i.value).join('');
+  if(vals.length<4)return;
+  const f=pinFails[p.id]||(pinFails[p.id]={n:0,until:0});
+  if(Date.now()<f.until){state.pinErr='יותר מדי ניסיונות. נסי שוב בעוד כחצי דקה.';render();return}
+  const h=await hashPin(vals,p.salt);
+  if(h===p.pinHash){f.n=0;const n=state.pinNext;state.pinFor=null;state.pinNext=null;state.pinErr='';runNext(n)}
+  else{f.n++;if(f.n>=5){f.n=0;f.until=Date.now()+30000}state.pinErr='הקוד לא נכון';render()}
+}
+async function saveProfileForm(){
+  const name=($('#pfname').value||'').trim().slice(0,40),pin=($('#pfpin').value||'').trim(),rm=$('#pfrm')&&$('#pfrm').checked;
+  if(!name){state.pfErr='צריך לתת שם לפרופיל.';render();$('#pfname').focus();return}
+  if(pin&&!/^\d{4}$/.test(pin)){state.pfErr='הקוד צריך להיות בן 4 ספרות.';render();return}
+  const ed=state.editPid?meta.profiles.find(p=>p.id===state.editPid):null;
+  let rec=ed;
+  if(!rec){rec={id:uid('p'),name,icon:state.pfIcon,created:Date.now()};meta.profiles.push(rec)}
+  rec.name=name;rec.icon=state.pfIcon;
+  if(rm){delete rec.pinHash;delete rec.salt}
+  if(pin){rec.salt=uid('s');rec.pinHash=await hashPin(pin,rec.salt)}
+  if(!LS.get(pkey(rec.id),null))LS.set(pkey(rec.id),normData({}));
+  saveMeta();state.editPid=null;state.pfErr='';
+  if(ed){state.view='profiles';state.selPid=rec.id;render()}else enterProfile(rec.id);
+}
+
+/* ================= job helpers ================= */
+const getJob=()=>data.jobs[state.jobId];
+function ctxJob(t){const w=t.closest&&t.closest('[data-jid]');if(w)return data.jobs[w.dataset.jid]||null;return state.view==='job'?getJob():null}
+function findTask(id,tid){const j=data.jobs[id];return j?j.tasks.find(x=>x.id===tid):null}
+function touch(j){j.updated=Date.now();saveSoon()}
+function addJob(vals){
+  const id=uid('j'),n=Date.now();
+  data.jobs[id]=normJob({company:vals.company,role:vals.role,stage:vals.stage,applied:vals.applied,created:n,updated:n});
+  saveSoon();
+  if(data.prefs.autoOpen){Object.assign(state,{view:'job',jobId:id,tab:'details',filter:null,q:''})}
+  else Object.assign(state,{view:'jobs',filter:null,q:''});
+  state.modal=null;render();
+}
 function demoData(){
-  const day=n=>isoDay(-n);
-  const mk=(company,role,stage,cv,ago,channel,notes,steps)=>({company,role,stage,cv,applied:ago===null?'':day(ago),url:'',description:'',channel,contact:'',notes,steps:steps.map(([n,text])=>({date:day(n),text})),created:Date.now(),updated:Date.now()});
+  const d=n=>isoDay(n),T=(text,date,done)=>({id:uid('t'),text,date:date===null?'':d(date),done:!!done,doneDate:done?d(date):''});
+  const mk=(company,role,stage,cv,applied,channel,tasks,steps)=>normJob({company,role,stage,cv,applied:applied===null?'':d(-applied),channel,notes:'נתוני הדגמה בלבד, לא הגשה אמיתית',tasks,steps:steps.map(([n,text])=>({date:d(n),text}))});
   return [
-    mk('חברת הדגמה א׳','מנהלת מוצר','interviews','passed',12,'לינקדאין','נתון בדוי להדגמה',[[12,'הגשה'],[3,'ראיון ראשון']]),
-    mk('חברת הדגמה ב׳','מנהלת פרויקטים','applied','pending',4,'הגשה באתר החברה','נתון בדוי להדגמה',[[4,'הגשה']]),
-    mk('חברת הדגמה ג׳','אנליסטית עסקית','screen','passed',9,'חבר מביא חבר','נתון בדוי להדגמה',[[2,'נקבעה שיחת סינון']]),
-    mk('חברת הדגמה ד׳','רכזת תפעול','prep','pending',null,'','נתון בדוי להדגמה',[]),
-    mk('חברת הדגמה ה׳','מנהלת חדשנות','rejected','failed',20,'לוח דרושים','נתון בדוי להדגמה',[[6,'התקבלה תשובה שלילית']])
+    mk('Wix','מנהלת מוצר','interviews','passed',12,'לינקדאין',[T('לשלוח מייל תודה למראיינת אחרי הראיון',-1),T('להתכונן לראיון המוצר השני: מקרה בוחן',4),T('לעדכן את איש הקשר בחברה',0,true)],[[-3,'ראיון טלפוני עם מנהלת הגיוס'],[3,'ראיון מוצר שני (צפוי)']]),
+    mk('Monday.com','מנהלת פרויקטים','applied','pending',4,'הגשה באתר החברה',[T('לשלוח פולואפ למגייס',0)],[]),
+    mk('Teva','אנליסטית עסקית','screen','passed',9,'חבר מביא חבר',[T('להתכונן לשיחת הסינון: סיפור קריירה בדקה',2)],[[-2,'נקבעה שיחת סינון עם HR']]),
+    mk('Philips','רכזת תפעול','prep','pending',null,'',[],[]),
+    mk('Check Point','מנהלת חדשנות','rejected','failed',20,'לוח דרושים',[],[[-6,'התקבלה תשובה שלילית']]),
+    mk('Medtronic','מנהלת פיתוח עסקי','applied','pending',0,'לינקדאין',[T('לשלוח הודעת תודה למגייסת',0,true),T('לבדוק מי עוד בחברה אפשר לפנות אליו',null)],[])
   ];
 }
-document.getElementById('demo').addEventListener('click',()=>{
-  if(Object.keys(jobs).length)return;
-  const plans=[['לשלוח מייל תודה אחרי הראיון',-1],['לשלוח פולואפ',0],['להתכונן לשיחת הסינון',2],['',null],['',null]];
-  view='today';
-  demoData().forEach((d,i)=>{d.next=plans[i][0];d.nextDate=plans[i][1]===null?'':isoDay(plans[i][1]);const id=store.newId();jobs[id]=d;store.save(id,d).catch(()=>showNotice('הדפדפן לא מאפשר לשמור. השינויים יאבדו ברענון הדף.'))});
+
+/* ================= files ================= */
+function cvMsg(t){const el=document.querySelector('.cvfile .msg');if(el)el.textContent=t}
+async function attachCV(file){
+  const id=state.jobId,j=data.jobs[id];if(!j)return;
+  if(!/\.(pdf|docx)$/i.test(file.name))return cvMsg('אפשר להעלות רק PDF או DOCX.');
+  if(!file.size||file.size>MAX_CV)return cvMsg('הקובץ ריק או גדול מ-5MB.');
+  try{await putFile(pid,id,await file.arrayBuffer())}catch(e){return cvMsg('לא הצלחתי לשמור את הקובץ בדפדפן הזה.')}
+  if(!data.jobs[id]){delFile(pid,id);return}
+  j.cvFile={name:file.name.slice(0,200),size:file.size};touch(j);render();cvMsg('הקובץ צורף.');
+}
+async function getCV(){
+  const id=state.jobId,j=data.jobs[id];if(!j||!j.cvFile)return;
+  let buf;try{buf=await getFile(pid,id)}catch(e){buf=null}
+  if(!buf)return cvMsg('הקובץ לא נמצא בדפדפן. אפשר להעלות אותו שוב.');
+  try{await saveBlob(j.cvFile.name,new Blob([buf]))}catch(e){cvMsg('ההורדה לא זמינה בתצוגה הזו.')}
+}
+
+/* ================= backup ================= */
+function toB64(buf){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(new Blob([buf]))})}
+function fromB64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
+async function exportBackup(){
+  flush();const out={app:'job-tracker-course',version:2,exported:new Date().toISOString(),profiles:[]};
+  for(const p of meta.profiles){
+    const d=normData(LS.get(pkey(p.id),null)),files={};
+    for(const [jid,j] of Object.entries(d.jobs)){if(j.cvFile){try{const buf=await getFile(p.id,jid);if(buf)files[jid]=await toB64(buf)}catch(e){}}}
+    out.profiles.push({profile:{name:p.name,icon:p.icon,salt:p.salt||'',pinHash:p.pinHash||''},data:d,files});
+  }
+  const ok=await saveBlob('job-tracker-backup-'+isoDay()+'.json',new Blob([JSON.stringify(out)],{type:'application/json'}));
+  if(ok){meta.lastBackup=Date.now();saveMeta();state.msg='הגיבוי נשמר.'}else state.msg='';
   render();
+}
+async function importBackup(file){
+  if(file.size>60*1024*1024){state.msg='הקובץ גדול מדי.';return render()}
+  let obj;try{obj=JSON.parse(await file.text())}catch(e){state.msg='הקובץ אינו גיבוי תקין.';return render()}
+  if(!obj||obj.app!=='job-tracker-course'||!Array.isArray(obj.profiles)){state.msg='הקובץ אינו גיבוי של האפליקציה.';return render()}
+  let added=0;
+  for(const item of obj.profiles.slice(0,50)){
+    const pr=item&&item.profile;if(!pr||typeof pr!=='object')continue;
+    let name=str(pr.name,40).trim()||'פרופיל משוחזר';if(meta.profiles.some(p=>p.name===name))name=(name+' (משוחזר)').slice(0,40);
+    const id=uid('p'),rec={id,name,icon:PICONS.includes(pr.icon)?pr.icon:'brief',created:Date.now()};
+    if(typeof pr.pinHash==='string'&&pr.pinHash&&typeof pr.salt==='string'){rec.pinHash=pr.pinHash.slice(0,80);rec.salt=pr.salt.slice(0,40)}
+    const d=normData(item.data),files=item.files&&typeof item.files==='object'?item.files:{};
+    const remap={};
+    for(const [jid,j] of Object.entries(d.jobs)){
+      if(j.cvFile){
+        let ok=false;
+        try{const s=files[jid];if(typeof s==='string'&&s){const buf=fromB64(s);if(buf.byteLength&&buf.byteLength<=MAX_CV&&/\.(pdf|docx)$/i.test(j.cvFile.name)){await putFile(id,jid,buf);ok=true}}}catch(e){}
+        if(!ok)delete j.cvFile;
+      }
+      remap[jid]=1;
+    }
+    LS.set(pkey(id),d);meta.profiles.push(rec);added++;
+  }
+  saveMeta();state.msg=added?`שוחזרו ${added} פרופילים. אפשר לבחור אותם במסך "פרופילים".`:'לא נמצאו פרופילים בקובץ.';render();
+}
+
+/* ================= events ================= */
+function setStagePill(j){const s=stageOf(j.stage),p=$('#jpill');if(p){p.textContent=s.t;p.style.setProperty('--c','var(--s-'+s.k+')')}}
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');
+  if(state.menu&&!(el&&el.dataset.act==='pmenu')&&!e.target.closest('.menu')){state.menu=null;if(!el){render();return}}
+  if(state.rowMenu&&!(el&&(el.dataset.act==='jmenu'||el.dataset.act==='tmenu'))){state.rowMenu=null;if(!el){render();return}}
+  if(!el)return;
+  const a=el.dataset.act;
+  if(['cvup','import','showclosed','pref','tcheck','nearDate','fstage','fcv','trange','tjob'].includes(a))return;  /* handled on change */
+  if(a==='mclose'&&e.target!==el&&el.classList.contains('scrim'))return;
+  switch(a){
+    case 'nav':{
+      const v=el.dataset.v;state.drawer=false;
+      if(v==='profiles'){state.view='profiles';state.menu=null;state.selPid=null}
+      else{state.view=v;if(v==='calendar'){const n=new Date();state.calY=n.getFullYear();state.calM=n.getMonth();state.calSel=isoDay()}}
+      render();window.scrollTo(0,0);break}
+    case 'drawer':state.drawer=!state.drawer;render();break;
+    case 'addjob':state.modal='addjob';render();break;
+    case 'addtask':
+      if(!jobsArr().some(([,j])=>!CLOSED.has(j.stage))){state.modal='addjob';render();break}
+      state.modal='addtask';render();break;
+    case 'tsave':{
+      const id=$('#tj').value,text=$('#tt').value.trim(),j=data.jobs[id];
+      if(!j||!text){$('#terr').textContent='צריך לכתוב מה לעשות.';$('#tt').focus();break}
+      j.tasks.push({id:uid('t'),text:text.slice(0,300),date:dateStr($('#td').value),done:false,doneDate:''});touch(j);state.modal=null;render();break}
+    case 'mclose':state.modal=null;render();break;
+    case 'msave':{
+      const c=$('#mc').value.trim(),r=$('#mr').value.trim();
+      if(!c&&!r){$('#merr').textContent='צריך לכתוב לפחות חברה או תפקיד.';return}
+      addJob({company:c,role:r,stage:$('#ms').value,applied:$('#md').value});break}
+    case 'demo':{const ids={};demoData().forEach(j=>{const id=uid('j');data.jobs[id]=j;ids[j.company]=id});
+      data.events.push({id:uid('e'),text:'שיחת היכרות עם מנהלת הגיוס',date:isoDay(2),time:'11:00',jobId:ids['Teva']||''},{id:uid('e'),text:'מפגש נטוורקינג בתחום הבריאות',date:isoDay(5),time:'18:30',jobId:''});
+      saveSoon();state.view='home';render();break}
+    case 'quote':state.quote=(quoteIdx()+1)%QUOTES.length;render();break;
+    case 'stagego':state.filter=el.dataset.k;state.view='jobs';state.q='';render();window.scrollTo(0,0);break;
+    case 'goto':{const g=$('#grp-'+el.dataset.k);if(g)g.scrollIntoView({behavior:'smooth',block:'start'});break}
+    case 'grp':{const k=el.dataset.k;state.collapsed.has(k)?state.collapsed.delete(k):state.collapsed.add(k);render();break}
+    case 'tdone':{const x=findTask(el.dataset.id,el.dataset.t);if(x){x.done=true;x.doneDate=isoDay();touch(data.jobs[el.dataset.id]);render()}break}
+    case 'tlater':{const x=findTask(el.dataset.id,el.dataset.t);if(x){x.date=isoDay(3);touch(data.jobs[el.dataset.id]);render()}break}
+    case 'toggle':{const i=el.dataset.id;state.expanded.has(i)?state.expanded.delete(i):state.expanded.add(i);render();break}
+    case 'openjob':Object.assign(state,{view:'job',jobId:el.dataset.id,tab:'details',drawer:false,rowMenu:null});render();window.scrollTo(0,0);break;
+    case 'filter':state.filter=state.filter===el.dataset.k?null:el.dataset.k;render();break;
+    case 'tab':state.tab=el.dataset.k;render();break;
+    case 'tadd':{const j=getJob(),x={id:uid('t'),text:'',date:'',done:false,doneDate:''};j.tasks.push(x);touch(j);state.focus=`.task[data-t="${x.id}"] [data-tf="text"]`;render();break}
+    case 'tdel':{const j=getJob(),tid=el.closest('.task').dataset.t;j.tasks=j.tasks.filter(x=>x.id!==tid);touch(j);render();break}
+    case 'sadd':{const j=getJob();j.steps.push({date:isoDay(),text:''});touch(j);state.focus='.tstep:last-of-type [data-sf="text"]';render();break}
+    case 'sdel':{const j=getJob();j.steps.splice(+el.closest('.tstep').dataset.i,1);touch(j);render();break}
+    case 'deljob':
+      if(el.dataset.c!=='1'){el.dataset.c='1';el.dataset.o=el.innerHTML;el.innerHTML=ic('trash')+'<span style="font-size:13px;margin-inline-start:6px;white-space:nowrap">לחיצה נוספת תמחק</span>';el.style.width='auto';el.style.padding='0 12px';setTimeout(()=>{if(el.isConnected){el.dataset.c='';el.innerHTML=el.dataset.o;el.style.width='';el.style.padding=''}},4000);break}
+      {const id=state.jobId;delete data.jobs[id];delFile(pid,id);data.events.forEach(x=>{if(x.jobId===id)x.jobId=''});saveSoon();state.view='jobs';state.jobId=null;render()}break;
+    case 'focusdetails':{state.tab='details';render();const f=document.querySelector('[data-f="company"]');if(f){f.focus();if(f.select)f.select()}break}
+    case 'jview':state.jobsView=el.dataset.k;render();break;
+    case 'sort':{const k=el.dataset.k,s=state.sort;state.sort=s&&s.k===k?(s.dir===1?{k,dir:-1}:null):{k,dir:1};render();break}
+    case 'jmenu':{e.stopPropagation();const v='j:'+el.dataset.id;state.rowMenu=state.rowMenu===v?null:v;render();break}
+    case 'tmenu':{const v='t:'+el.dataset.t;state.rowMenu=state.rowMenu===v?null:v;render();break}
+    case 'jdel':{
+      if(el.dataset.c!=='1'){el.dataset.c='1';el.innerHTML=ic('trash')+'ללחוץ שוב למחיקה סופית';break}
+      const id=el.dataset.id;delete data.jobs[id];delFile(pid,id);data.events.forEach(x=>{if(x.jobId===id)x.jobId=''});state.expanded.delete(id);saveSoon();render();break}
+    case 'tundo':{const x=findTask(el.dataset.id,el.dataset.t);if(x){x.done=false;x.doneDate='';touch(data.jobs[el.dataset.id]);render()}break}
+    case 'evadd':state.modal='addevent';render();break;
+    case 'evsave':{
+      const text=$('#et').value.trim(),date=dateStr($('#ed').value),time=$('#etm').value,jid=$('#ej').value;
+      if(!text){$('#eerr').textContent='צריך לכתוב מה קורה.';$('#et').focus();break}
+      if(!date){$('#eerr').textContent='צריך לבחור תאריך.';break}
+      data.events.push({id:uid('e'),text:text.slice(0,200),date,time:/^\d{2}:\d{2}$/.test(time)?time:'',jobId:data.jobs[jid]?jid:''});
+      saveSoon();const [yy,mm]=date.split('-');Object.assign(state,{calSel:date,calY:+yy,calM:+mm-1,modal:null});render();break}
+    case 'evdel':data.events=data.events.filter(x=>x.id!==el.dataset.e);saveSoon();render();break;
+    case 'cvget':getCV();break;
+    case 'cvdel':{if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='ללחוץ שוב להסרה';break}const id=state.jobId,j=getJob();delFile(pid,id);delete j.cvFile;touch(j);render();break}
+    case 'calprev':{state.calM--;if(state.calM<0){state.calM=11;state.calY--}render();break}
+    case 'calnext':{state.calM++;if(state.calM>11){state.calM=0;state.calY++}render();break}
+    case 'caltoday':{const n=new Date();Object.assign(state,{calY:n.getFullYear(),calM:n.getMonth(),calSel:isoDay()});render();break}
+    case 'calday':state.calSel=el.dataset.d;render();break;
+    case 'export':try{await exportBackup()}catch(e){state.msg='הגיבוי לא הצליח. נסי שוב.';render()}break;
+    case 'wipe':
+      if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='ללחוץ שוב למחיקה סופית';setTimeout(()=>{if(el.isConnected){el.dataset.c='';el.textContent='מחיקת כל נתוני הפרופיל'}},4000);break}
+      {const old=Object.keys(data.jobs);data.jobs={};data.events=[];flush();await Promise.all(old.map(i=>delFile(pid,i)));state.view='home';render()}break;
+    case 'pick':state.selPid=el.dataset.id;state.menu=null;render();break;
+    case 'pmenu':e.stopPropagation();state.menu=state.menu===el.dataset.id?null:el.dataset.id;render();break;
+    case 'pedit':{const p=meta.profiles.find(x=>x.id===el.dataset.id);if(p)requirePin(p,{act:'edit',id:p.id});break}
+    case 'pdel':{
+      const p=meta.profiles.find(x=>x.id===el.dataset.id);if(!p)break;
+      if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='ללחוץ שוב למחיקה סופית';break}
+      requirePin(p,{act:'delete',id:p.id});break}
+    case 'pnew':state.editPid=null;state.pfIcon='brief';state.pfErr='';state.view='pfform';state.menu=null;render();break;
+    case 'pcontinue':{
+      const id=state.selPid||(meta.profiles.find(p=>p.id===pid)||meta.profiles.find(p=>p.id===meta.last)||meta.profiles[0]).id,p=meta.profiles.find(x=>x.id===id);
+      if(!p)break;
+      if(p.id===pid){state.view='home';render()}else requirePin(p,{act:'enter',id:p.id});break}
+    case 'picon':state.pfIcon=el.dataset.i;{const nm=$('#pfname')?$('#pfname').value:'',pn=$('#pfpin')?$('#pfpin').value:'';render();if($('#pfname'))$('#pfname').value=nm;if($('#pfpin'))$('#pfpin').value=pn}break;
+    case 'psave':saveProfileForm();break;
+    case 'pcancel':state.editPid=null;state.pinFor=null;state.pinNext=null;state.pinErr='';state.pfErr='';state.forgot=false;state.view='profiles';render();break;
+    case 'forgot':state.forgot=true;render();break;
+    case 'pforce':{const id=state.pinFor;if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='ללחוץ שוב למחיקה סופית';break}deleteProfile(id);break}
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(state.modal){state.modal=null;render()}else if(state.drawer){state.drawer=false;render()}}
+  const pc=e.target.closest&&e.target.closest('.pcard');
+  if(pc&&(e.key==='Enter'||e.key===' ')&&e.target===pc){e.preventDefault();state.selPid=pc.dataset.id;render()}
+  if(e.key==='Enter'&&(state.modal==='addjob'||state.modal==='addtask'||state.modal==='addevent')&&e.target.tagName==='INPUT'){e.preventDefault();document.querySelector('[data-act="'+({addjob:'msave',addtask:'tsave',addevent:'evsave'}[state.modal])+'"]').click()}
+  if(e.key==='Enter'&&state.view==='pfform'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();saveProfileForm()}
+  if(e.key==='Backspace'&&e.target.dataset&&e.target.dataset.pin!==undefined&&!e.target.value){const p=document.querySelector(`[data-pin="${+e.target.dataset.pin-1}"]`);if(p){p.focus();p.value=''}}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.pin!==undefined){
+    t.value=t.value.replace(/\D/g,'').slice(0,1);
+    if(t.value){const n=document.querySelector(`[data-pin="${+t.dataset.pin+1}"]`);if(n)n.focus();else checkPin()}
+    return;
+  }
+  if(t.id==='q'){state.q=t.value;const pos=t.selectionStart;render();const q=$('#q');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}return}
+  if(t.id==='pfpin'){t.value=t.value.replace(/\D/g,'').slice(0,4);return}
+  const j=ctxJob(t);if(!data||!j)return;
+  if(t.dataset.f){
+    j[t.dataset.f]=t.value;
+    if(t.dataset.f==='company'){const h=$('#jtitle');if(h)h.textContent=t.value||'ללא שם חברה'}
+    if(t.dataset.f==='role'){const h=$('#jrole');if(h)h.textContent=t.value}
+    if(t.dataset.f==='company'||t.dataset.f==='role'){const cr=$('#jcrumb');if(cr)cr.textContent=crumbText(j)}
+    touch(j);return;
+  }
+  const task=t.closest('.task');if(task&&t.dataset.tf==='text'){const x=j.tasks.find(y=>y.id===task.dataset.t);if(x){x.text=t.value;touch(j)}return}
+  const step=t.closest('.tstep');if(step&&t.dataset.sf==='text'){const s=j.steps[+step.dataset.i];if(s){s.text=t.value;touch(j)}}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,a=t.dataset.act;
+  if(a==='cvup'){if(t.files[0])attachCV(t.files[0]);t.value='';return}
+  if(a==='import'){if(t.files[0])importBackup(t.files[0]);t.value='';return}
+  if(a==='showclosed'||(a==='pref'&&t.dataset.k==='showClosed')){data.prefs.showClosed=t.checked;saveSoon();render();return}
+  if(a==='pref'){data.prefs[t.dataset.k]=t.checked;saveSoon();return}
+  if(a==='fstage'){state.fStage=t.value;render();return}
+  if(a==='fcv'){state.fCv=t.value;render();return}
+  if(a==='trange'){state.todayRange=t.value;render();return}
+  if(a==='tjob'){state.todayJob=t.value;render();return}
+  const j=ctxJob(t);if(!data||!j)return;
+  if(a==='tcheck'){const x=j.tasks.find(y=>y.id===t.closest('.task').dataset.t);if(x){x.done=t.checked;x.doneDate=t.checked?isoDay():'';touch(j);render()}return}
+  if(a==='nearDate'){const x=nearestTask(j);if(x){x.date=dateStr(t.value);touch(j);render()}return}
+  if(t.dataset.f==='stage'){
+    const old=j.stage;j.stage=t.value;
+    if(old!==j.stage)j.steps.push({date:isoDay(),text:'עברה לשלב: '+stageOf(j.stage).t,stage:j.stage});
+    touch(j);setStagePill(j);render();return;
+  }
+  if(t.dataset.f&&t.type==='date'||t.dataset.f==='cv'||t.dataset.f==='channel'){j[t.dataset.f]=t.type==='date'?dateStr(t.value):t.value;touch(j);if(t.closest('[data-jid]'))render();return}
+  const task=t.closest('.task');if(task&&t.dataset.tf==='date'){const x=j.tasks.find(y=>y.id===task.dataset.t);if(x){x.date=dateStr(t.value);touch(j);render()}return}
+  const step=t.closest('.tstep');if(step&&t.dataset.sf==='date'){const s=j.steps[+step.dataset.i];if(s){s.date=dateStr(t.value);touch(j);render()}}
 });
 
-/* ---------- boot ---------- */
-function showNotice(t){const n=document.getElementById('notice');n.hidden=false;n.textContent=t}
-store=localStore();
-store.subscribe(onData);
+/* ================= boot ================= */
+async function migrateLegacy(){
+  if(meta.migrated||meta.profiles.length)return;
+  const old=LS.get('job-tracker-course-v1',null);
+  if(!old||typeof old!=='object'||!Object.keys(old).length){meta.migrated=true;saveMeta();return}
+  const id=uid('p'),d=normData({jobs:old});
+  for(const jid of Object.keys(d.jobs)){
+    const j=d.jobs[jid];
+    if(j.cvFile){try{const buf=await idb('readonly',s=>s.get(jid));if(buf)await putFile(id,jid,buf);else delete j.cvFile}catch(e){delete j.cvFile}}
+  }
+  LS.set(pkey(id),d);meta.profiles.push({id,name:'הפרופיל שלי',icon:'brief',created:Date.now()});meta.last=id;meta.migrated=true;saveMeta();
+}
+(async()=>{
+  try{await migrateLegacy()}catch(e){}
+  let active=null;try{active=sessionStorage.getItem('jt2-active')}catch(e){}
+  if(active&&meta.profiles.some(p=>p.id===active)){loadProfile(active);state.view='home'}
+  render();
+})();
 </script>
 </body>
 </html>
